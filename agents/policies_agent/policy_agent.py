@@ -8,17 +8,17 @@ import agno.knowledge.url as ak
 from agno.agent import Agent, RunResponse
 from dotenv import load_dotenv
 from textwrap import dedent
+from error_handling.error_handling import ErrorHandling
 from policy_agent_prompts import policy_agent_config
 from policy_response_classes import ConentReviewResponse
+
+errorHandling = ErrorHandling()
 
 # agent knowledge base
 policy_knowledge_base = ak.UrlKnowledge(
     name = " general Knowledge base",
     urls = [],
 )
-
-# corporation knowledge base
-# corporation_knowledge_base = ak.
 
 class PolicyAgent():
     """ 
@@ -31,15 +31,15 @@ class PolicyAgent():
         policies.
     """
 
-    def __init__(self):
+    def __init__(self, model_name):
         load_dotenv()
-        
+
         self.general_policy_agent = Agent(
-            model = "",
+            model = f"{model_name}",
             name = " General Policy Agent",
             description = f"""{
                 policy_agent_config['general_policy_agent']['role']
-                - policy_agent_config['general_policy_agent']['goal']
+                - policy_agent_config['general_policy_agent']['task']
             }""",
             instruction = dedent(),
             knowledge=policy_knowledge_base,
@@ -48,7 +48,7 @@ class PolicyAgent():
         )
 
         # self.policy_verifier_agent = Agent(
-        #     model = "",
+        #     model = f"{model_name}",
         #     name = "Policy Verifier Agent",
         #     description = f"""{
         #          policy_agent_config['policy_verifier_agent']['role']
@@ -58,11 +58,11 @@ class PolicyAgent():
         # )
 
         self.content_verifier_agent = Agent(
-            model = "",
+            model = f"{model_name}",
             name = "Content Verifier Agent",
             description = f"""{
                  policy_agent_config['content_verifier_agent']['role']
-                - policy_agent_config['content_verifier_agent']['goal']
+                - policy_agent_config['content_verifier_agent']['task']
             }""",
             instruction = dedent(),
             response_model=ConentReviewResponse,
@@ -79,7 +79,7 @@ class PolicyAgent():
             return general_policy_response.content
 
         except Exception as err:
-            print(f"Error in giving policy details: {err}")
+            errorHandling.log_and_store_error(f"Error in giving policy details: {err}")
             sys.exit(1)
     
     # The agent review the content as per the policy 
@@ -88,10 +88,10 @@ class PolicyAgent():
     def review_content_as_per_policy(self, content_to_review: str):
         try: 
             content_reviewed_response: RunResponse = self.content_verifier_agent.run(content_to_review)
-            content_reviewed_response.content
+            return content_reviewed_response.content
 
         except Exception as err:
-            print(f"Error in reviewing the content provided: {err}")
+            errorHandling.log_and_store_error(f"Error in reviewing the content provided: {err}")
             sys.exit(1)
 
 
