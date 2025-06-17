@@ -1,5 +1,4 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional
 
 class ContentPolicyViolation(BaseModel):
     position_violated: str = Field(..., description="Give the paragraph") 
