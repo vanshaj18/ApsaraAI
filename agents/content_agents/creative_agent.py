@@ -6,6 +6,7 @@ import base64
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
+from content_agent_prompts import design_guidelines
 
 class CreativeAgent():
     """
@@ -24,7 +25,9 @@ class CreativeAgent():
             creative_response = client.images.generate(
             model="gpt-4.1-mini",
             tools=[{"type": "image_generation"}],
-            prompt=prompt
+            prompt=f"""{prompt} 
+                - {design_guidelines}
+            """
             )
 
             image_base64 = creative_response.data[0].b64_json

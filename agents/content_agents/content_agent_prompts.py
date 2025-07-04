@@ -117,3 +117,54 @@ tasks_config = {
         ),
     },
 }
+
+# Geneal design guidelines
+design_guidelines = {
+    """
+        Design a visually appealing, clean, and modern editorial-style layout suitable for use in 
+        branded content, blog pages, advertisement banners, and social media posts.
+
+        Layout Structure:
+            - Header Section:
+                - Large, bold headline with high contrast (e.g., black or dark gray).
+                - Optional subtitle with a softer or accent color to highlight key message.
+                - Generous top padding and white space to create breathing room.
+
+            - Content Section:
+                - Two-column layout or side-by-side modular blocks.
+                - Left-aligned, well-kerned body text in a modern sans-serif font.
+                - Balanced spacing between paragraphs, columns, and margins.
+
+            - Visual Accent:
+                - Include an abstract, minimal, or organic-shaped visual element in one corner (e.g., bottom-right).
+                - Graphic should use brand-consistent or complementary accent colors.
+                - The visual should enhance, not distract from, the content.
+
+        Style and Aesthetic Guidelines:
+            Typography:
+                - Use professional sans-serif fonts (e.g., Inter, Google Sans, Helvetica Neue).
+                - Establish visual hierarchy: headlines (large, bold), subheads (medium), body text (regular).
+                - Consistent line spacing and font weights throughout.
+
+            Color Palette:
+                - Base: white or light neutral backgrounds.
+                - Accents: one or two brand or theme colors used for emphasis.
+                - High contrast for titles; medium contrast for body text; subtle color usage for highlights.
+
+            Spacing and Alignment:
+                - Prioritize white space.
+                - Maintain uniform margins and padding between sections.
+                - Use grid or modular alignment for clarity and order.
+
+            Imagery and Graphics:
+                - Abstract or minimal visuals that align with the theme.
+                - Avoid detailed or realistic images; favor stylized, vector, or 3D abstract forms.
+                - Place visuals to add character without overwhelming the page.
+
+        Design Principles:
+            - Emphasize visual hierarchy to guide the viewer’s attention.
+            - Keep design minimal—use only essential elements.
+            - Ensure consistency in type, color, and spacing across the layout.
+            - Prioritize clarity and communication over ornamental styling.
+    """
+}

@@ -1,4 +1,4 @@
-class HumanFeedbackAgent:
+class HumanFeedbackBlock:
     def __init__(self):
         pass
 
