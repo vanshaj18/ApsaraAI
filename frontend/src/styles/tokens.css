@@ -1,0 +1,21 @@
+:root {
+  --color-bg-main: #04050a;
+  --color-bg-nav: rgba(9, 11, 20, 0.72);
+  --color-text-heading: #f3f4f6;
+  --color-text-body: #d1d5db;
+  --color-text-muted: #94a3b8;
+  --color-brand: #8b5cf6;
+  --color-brand-hover: #7c3aed;
+  --color-brand-soft: rgba(139, 92, 246, 0.2);
+  --color-grid: rgba(134, 239, 172, 0.2);
+  --color-accent-green: #86efac;
+  --glass-surface: rgba(17, 24, 39, 0.55);
+  --glass-surface-strong: rgba(15, 23, 42, 0.72);
+  --glass-border: rgba(148, 163, 184, 0.28);
+  --glass-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-serif: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
