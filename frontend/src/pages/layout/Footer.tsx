@@ -24,7 +24,7 @@ const Footer: React.FC = () => {
               <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center text-slate-100 font-bold text-lg">
                 A
               </div>
-              <span className="font-bold text-2xl tracking-tight text-slate-100">ApsaraAI</span>
+              <span className="font-bold text-2xl tracking-tight text-slate-100">Aika</span>
             </div>
 
             <p className="text-lg text-slate-400 max-w-sm leading-relaxed">
@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-violet-500/20 text-sm text-slate-500">
-          <p>© 2026 ApsaraAI. All rights reserved.</p>
+          <p>© 2026 Aika. All rights reserved.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
             <Link to="/privacy-policy" className="hover:text-slate-200 transition-colors">Privacy Policy</Link>
             <span className="text-slate-700">|</span>

@@ -1,11 +1,11 @@
 <a id="readme-top"></a>
 
 <div align="center">
-  <h3 align="center">Raycast</h3>
+  <h3 align="center">Aika</h3>
   <p align="center">
     AI-powered marketing platform with a React frontend and a multi-agent Python backend.
     <br />
-    <a href="https://github.com/vanshaj18/Raycast"><strong>Repository »</strong></a>
+    <a href="https://github.com/vanshaj18/ApsaraAI"><strong>Repository »</strong></a>
   </p>
 </div>
 
@@ -37,7 +37,7 @@
 
 ## About The Project
 
-Raycast combines:
+Aika combines:
 
 - A **frontend marketing website** (`frontend/`) built with React, Vite, TypeScript, and Tailwind CSS.
 - A **backend agent system** (`backend/`) built in Python using `agno` + OpenAI-based agents for:
@@ -46,7 +46,7 @@ Raycast combines:
   - creative generation,
   - competitor analysis.
 
-The frontend is currently a branded landing page (`MarketingPro` theme), while the backend contains the core agent orchestration modules and a simple runnable test entrypoint in `backend/tests.py`.
+The frontend is currently a branded landing page (`Aika` theme), while the backend contains the core agent orchestration modules and a simple runnable test entrypoint in `backend/tests.py`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -66,7 +66,7 @@ The frontend is currently a branded landing page (`MarketingPro` theme), while t
 ### Project Structure
 
 ```text
-Raycast/
+ApsaraAI/
 ├── frontend/                 # React + Vite marketing UI
 │   ├── src/components/       # UI sections (Hero, Features, Services, etc.)
 │   ├── src/styles/           # Global Tailwind-based styling
@@ -100,8 +100,8 @@ Raycast/
 
 1. Clone the repository
    ```sh
-   git clone git@github-personal:vanshaj18/Raycast.git
-   cd Raycast
+   git clone git@github.com:vanshaj18/ApsaraAI.git
+   cd ApsaraAI
    ```
 2. Install frontend dependencies
    ```sh
@@ -192,8 +192,8 @@ No root license file is currently present. Add a `LICENSE` file to define projec
 
 ## Contact
 
-Project link: `git@github-personal:vanshaj18/Raycast.git`
+Project link: `git@github.com:vanshaj18/ApsaraAI.git`
 
-Repository: https://github.com/vanshaj18/Raycast
+Repository: https://github.com/vanshaj18/ApsaraAI
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

@@ -22,7 +22,7 @@ const Testimonials: React.FC = () => {
       role: 'Marketing Director',
       company: 'TechCorp',
       image: '👩‍💼',
-      quote: 'ApsaraAI transformed our entire marketing strategy. We saw a 300% increase in qualified leads within the first quarter.',
+      quote: 'Aika transformed our entire marketing strategy. We saw a 300% increase in qualified leads within the first quarter.',
       rating: 5
     },
     {

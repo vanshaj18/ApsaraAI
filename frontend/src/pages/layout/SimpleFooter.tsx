@@ -9,7 +9,7 @@ const SimpleFooter: React.FC = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-        <p className="text-slate-500">© 2026 ApsaraAI Inc. All rights reserved.</p>
+        <p className="text-slate-500">© 2026 Aika Inc. All rights reserved.</p>
         <div className="flex items-center gap-6 text-slate-500">
           <Link to="/privacy-policy" className="hover:text-violet-300 transition-colors">
             Privacy Policy

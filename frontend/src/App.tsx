@@ -68,7 +68,7 @@ const App: React.FC = () => {
           <Route path="/careers" element={<ContentPage eyebrow="Company" title="Careers" description="Join us in building the operating system for modern marketing teams." />} />
           <Route path="/contact" element={<ContentPage eyebrow="Company" title="Contact" description="Tell us about your use case and we will help you choose the right plan and workflow." />} />
           <Route path="/privacy-policy" element={<ContentPage eyebrow="Legal" title="Privacy Policy" description="Learn how we collect, process, and protect your data on our platform." />} />
-          <Route path="/terms-of-service" element={<ContentPage eyebrow="Legal" title="Terms of Service" description="Review the terms that govern your use of Raycast products and services." />} />
+          <Route path="/terms-of-service" element={<ContentPage eyebrow="Legal" title="Terms of Service" description="Review the terms that govern your use of Aika products and services." />} />
         </Routes>
       </div>
     </Router>

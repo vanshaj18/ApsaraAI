@@ -54,7 +54,7 @@ const CTA: React.FC = () => {
             </div>
             
             <p className="text-slate-500 text-sm">
-              Join 10,000+ teams already growing with ApsaraAI
+              Join 10,000+ teams already growing with Aika
             </p>
           </div>
         </motion.div>

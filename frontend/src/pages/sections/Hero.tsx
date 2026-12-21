@@ -173,7 +173,7 @@ const Hero: React.FC = () => {
                 <span className="bg-gradient-to-r from-white via-orange-200 to-rose-200 bg-clip-text text-transparent">Built in Layers.</span>
               </motion.h1>
               <motion.p variants={item} className="mt-3 text-sm/6 text-indigo-100/85 max-w-prose">
-                Apsara connects your data, personalizes at scale, and automates execution without disrupting your existing stack.
+                Aika connects your data, personalizes at scale, and automates execution without disrupting your existing stack.
               </motion.p>
               <motion.div variants={item} className="mt-4">
                 <LiquidMetalButton label="Schedule Architecture Demo" onClick={() => navigate("/get-started")} />
@@ -184,7 +184,7 @@ const Hero: React.FC = () => {
 
         <motion.div variants={item} className="absolute left-[2.2%] top-[4.8%] z-20">
           <div className="rounded-xl border border-violet-400/30 bg-slate-900/40 backdrop-blur px-3 py-2 text-indigo-100 font-semibold tracking-tight">
-            ApsaraAI
+            Aika
           </div>
         </motion.div>
 
@@ -195,7 +195,7 @@ const Hero: React.FC = () => {
             <Plus className="w-3 h-3 text-white stroke-[2.5]" />
             <button className="rounded-full border border-white/60 bg-transparent px-3 py-1 text-xs font-bold text-white">AI Core</button>
             <span className="text-white/90 font-normal">by</span>
-            <button className="rounded-full border border-white/60 bg-transparent px-3 py-1 text-xs font-bold text-white">Apsara</button>
+            <button className="rounded-full border border-white/60 bg-transparent px-3 py-1 text-xs font-bold text-white">Aika</button>
           </div>
         </motion.div>
 

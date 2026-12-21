@@ -35,7 +35,7 @@ const Header: React.FC = () => {
             <div className="flex-shrink-0">
               <Link
                 to="/"
-                aria-label="ApsaraAI Home"
+                aria-label="Aika Home"
                 className="w-9 h-9 rounded-full bg-gradient-to-br from-orange-400/90 via-rose-400/80 to-violet-500/80 shadow-[0_10px_30px_rgba(0,0,0,0.08)] ring-1 ring-white/60"
               />
             </div>

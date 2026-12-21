@@ -91,7 +91,7 @@ const ArchitecturePage: React.FC = () => {
               Marketing Infrastructure. Built in Layers.
             </h1>
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-10">
-              Apsara connects your data, personalizes at scale, and automates execution without disrupting your existing
+              Aika connects your data, personalizes at scale, and automates execution without disrupting your existing
               stack.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -301,7 +301,7 @@ const ArchitecturePage: React.FC = () => {
       <footer id="demo" className="bg-transparent border-t border-violet-500/20">
         <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
           <div>
-            <h3 className="font-semibold text-lg">Raycast</h3>
+            <h3 className="font-semibold text-lg">Aika</h3>
             <p className="text-sm text-slate-500 mt-2">Infrastructure for adaptive marketing systems.</p>
           </div>
           <div>

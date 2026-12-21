@@ -102,7 +102,7 @@ export function LiquidMetalButton({ label = "Get Started", onClick, viewMode = "
         );
       } catch (error) {
         // Shader is optional; button still renders without it.
-        console.error("[ApsaraAI] liquid-metal shader unavailable:", error);
+        console.error("[Aika] liquid-metal shader unavailable:", error);
       }
     };
 
