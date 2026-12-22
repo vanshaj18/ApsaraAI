@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f4f3">
+  <meta name="description" content="Explore the NOVO marketing agent landscape: connected brand knowledge, AI creation workflows, publishing, analytics and pipeline intelligence.">
+  <title>NOVO — Marketing Agent Landscape</title>
+  <style>
+    :root{
+      --paper:#f7f4f3;--white:#fff;--ink:#211d1d;--muted:#766c69;
+      --burgundy:#5b2333;--burgundy-2:#733247;--red:#ba1b1d;--coral:#f24333;
+      --line:#e8dfdc;--soft:#f0e9eb;--soft-2:#faf8f7;--plum:#2e1720;
+      --shadow:0 18px 48px rgba(42,24,28,.07);--radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Geist,Inter,"SF Pro Display",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .page-shell{width:min(1480px,calc(100% - 64px));margin:0 auto}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(91,35,51,.10)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:780;letter-spacing:-.055em;font-size:21px}
+    .brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--burgundy);color:#fff;font-size:18px;font-weight:800;box-shadow:0 5px 12px rgba(91,35,51,.16)}
+    .nav{display:flex;align-items:center;gap:29px;color:#625754;font-size:12px;font-weight:550}
+    .nav a:hover{color:var(--burgundy)}
+    .top-cta{border:1px solid var(--burgundy);background:var(--burgundy);color:white;border-radius:999px;padding:11px 17px;font-size:11px;font-weight:650;box-shadow:0 6px 14px rgba(91,35,51,.12)}
+    .hero{padding:76px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,390px);gap:45px;align-items:end}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--burgundy);font-weight:760;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:21px;height:1px;background:var(--coral)}
+    h1{font-size:clamp(40px,5.4vw,70px);line-height:.99;letter-spacing:-.071em;font-weight:610;max-width:850px;margin:19px 0 18px}
+    h1 em{font-style:normal;color:var(--burgundy)}
+    .hero-copy{max-width:700px;font-size:15px;line-height:1.75;color:var(--muted);margin:0}
+    .hero-side{padding:20px 21px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.66)}
+    .hero-side-label{font-size:9px;letter-spacing:.16em;font-weight:800;color:var(--muted);text-transform:uppercase}
+    .hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:14px}
+    .metric strong{display:block;font-size:25px;font-weight:650;letter-spacing:-.06em;color:var(--burgundy)}
+    .metric span{display:block;font-size:10px;line-height:1.35;color:var(--muted);margin-top:3px}
+    .landscape-wrap{padding:12px 0 65px}
+    .landscape-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:16px}
+    .landscape-title{font-size:18px;font-weight:680;letter-spacing:-.04em;margin:0}
+    .landscape-sub{font-size:11px;color:var(--muted);margin:6px 0 0}
+    .flow-actions{display:flex;align-items:center;gap:9px}
+    .flow-button{border:1px solid var(--line);background:#fff;color:var(--burgundy);padding:10px 14px;border-radius:999px;font-size:10px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .flow-button:hover{background:var(--soft);border-color:#d9c7cd;transform:translateY(-1px)}
+    .flow-button.primary{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+    .flow-button.primary:hover{background:#713044}
+    .network-panel{position:relative;isolation:isolate;overflow:hidden;border:1px solid #e6dcda;border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(250,247,246,.95));box-shadow:var(--shadow);padding:22px 20px 21px}
+    .network-panel:before{content:"";position:absolute;z-index:-1;width:670px;height:670px;left:31%;top:-490px;border:1px solid rgba(91,35,51,.06);border-radius:50%;box-shadow:0 0 0 45px rgba(91,35,51,.018),0 0 0 95px rgba(91,35,51,.012)}
+    .flow-legend{display:flex;align-items:center;gap:18px;padding:0 4px 17px;border-bottom:1px solid rgba(91,35,51,.08);position:relative;z-index:2}
+    .legend-item{display:flex;align-items:center;gap:7px;color:#827875;font-size:9px;font-weight:600}
+    .legend-dot{width:7px;height:7px;border-radius:50%;background:var(--burgundy)}
+    .legend-dot.agent{background:var(--coral)}
+    .legend-dot.outcome{background:#9b7b69}
+    .network-grid{position:relative;display:grid;grid-template-columns:minmax(185px,220px) minmax(510px,1fr) minmax(185px,220px);gap:clamp(20px,2.5vw,38px);padding:22px 6px 4px;min-height:620px}
+    .connection-layer{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+    .connection-layer path{fill:none;stroke:rgba(91,35,51,.25);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 7;opacity:0}
+    .connection-layer path.drawn{opacity:1;animation:trace-in 1.1s ease-out both,drift 15s linear 1.1s infinite}
+    .connection-layer path.signal{stroke:rgba(242,67,51,.52);stroke-width:1.6;stroke-dasharray:3 9}
+    .connection-layer circle{fill:var(--coral);opacity:0;filter:drop-shadow(0 0 4px rgba(242,67,51,.32))}
+    .is-running .connection-layer circle{opacity:.95}
+    .is-running .connection-layer circle.signal-pulse{animation:pulse-travel 2.7s linear infinite}
+    @keyframes trace-in{from{stroke-dashoffset:260;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+    @keyframes drift{to{stroke-dashoffset:-80}}
+    @keyframes pulse-travel{0%{opacity:0}8%{opacity:1}90%{opacity:1}100%{opacity:0}}
+    .source-column,.core-column,.outcome-column{position:relative;z-index:1;min-width:0}
+    .column-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;padding:0 2px}
+    .column-heading span{font-size:9px;font-weight:800;letter-spacing:.15em;color:#887b77;text-transform:uppercase}
+    .column-heading b{font-size:9px;font-weight:650;color:#a0938f}
+    .source-stack,.outcome-stack{display:grid;gap:9px}
+    .source-card{position:relative;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.94);padding:12px 12px 11px;min-height:77px;box-shadow:0 5px 15px rgba(42,24,28,.025);opacity:0;transform:translateX(-10px);transition:border-color .2s,transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease;transition-delay:var(--delay,0s)}
+    .is-running .source-card{opacity:1;transform:translateX(0)}
+    .source-card-head{display:flex;align-items:center;gap:9px}
+    .source-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#f4edef;color:var(--burgundy);font-size:12px;font-weight:800;flex:none}
+    .source-card h3{font-size:11px;line-height:1.2;margin:0;font-weight:720;letter-spacing:-.02em}
+    .source-card p{font-size:9px;color:var(--muted);margin:3px 0 0;line-height:1.3}
+    .source-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+    .source-tags span{font-size:8px;color:#756b68;background:#faf8f7;border:1px solid #eee8e6;border-radius:5px;padding:3px 5px;white-space:nowrap}
+    .source-card:hover{border-color:#d5bbc4}
+    .access-card{margin-top:12px;padding:12px;border:1px dashed #d7c5ca;border-radius:13px;background:rgba(244,237,239,.5)}
+    .access-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .access-card strong{font-size:10px}
+    .soon{font-size:8px;color:var(--burgundy);background:#eadde1;padding:4px 6px;border-radius:999px;font-weight:750;white-space:nowrap}
+    .access-card p{font-size:9px;line-height:1.45;color:var(--muted);margin:7px 0 0}
+    .core-node{position:relative;overflow:hidden;border-radius:19px;background:linear-gradient(112deg,#431a28 0%,#5b2333 56%,#743348 100%);color:#fff;padding:17px 18px 16px;box-shadow:0 16px 34px rgba(70,27,42,.18);opacity:0;transform:translateY(13px) scale(.985);transition:opacity .6s ease,transform .7s cubic-bezier(.16,1,.3,1);transition-delay:.48s}
+    .is-running .core-node{opacity:1;transform:translateY(0) scale(1)}
+    .core-node:after{content:"";position:absolute;right:-100px;top:-180px;width:340px;height:340px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.018);pointer-events:none}
+    .core-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+    .core-brand{display:flex;align-items:center;gap:10px}
+    .core-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#fff;color:var(--burgundy);font-size:20px;font-weight:850;box-shadow:0 5px 15px rgba(0,0,0,.12)}
+    .core-brand strong{font-size:19px;letter-spacing:-.055em}
+    .core-brand small{display:block;font-size:9px;color:#eadde1;margin-top:2px}
+    .core-status{display:flex;align-items:center;gap:6px;font-size:8px;color:#f6e8ed;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 9px;white-space:nowrap}
+    .core-status i{width:6px;height:6px;border-radius:50%;background:#f1b7a8;box-shadow:0 0 0 4px rgba(241,183,168,.12)}
+    .core-description{position:relative;z-index:1;color:#eadde1;font-size:10px;line-height:1.5;margin:13px 0 14px;max-width:580px}
+    .core-pillars{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+    .core-pillar{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.065);border-radius:8px;padding:8px 7px;min-width:0}
+    .core-pillar b{display:block;font-size:8px;letter-spacing:.02em;color:#fff}
+    .core-pillar span{display:block;font-size:7px;line-height:1.35;color:#e0cbd2;margin-top:3px}
+    .agents-heading{display:flex;align-items:center;justify-content:space-between;margin:18px 1px 9px}
+    .agents-heading span{font-size:9px;font-weight:800;letter-spacing:.15em;color:#887b77;text-transform:uppercase}
+    .agents-heading small{font-size:9px;color:#a0938f}
+    .agents-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .agent-card{position:relative;text-align:left;width:100%;min-height:99px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.96);padding:11px 11px 10px;cursor:pointer;opacity:0;transform:translateY(12px) scale(.985);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .18s,box-shadow .18s;transition-delay:var(--delay,0s);box-shadow:0 5px 14px rgba(42,24,28,.025)}
+    .is-running .agent-card{opacity:1;transform:translateY(0) scale(1)}
+    .agent-card:hover{border-color:#d0b5bf;box-shadow:0 9px 20px rgba(91,35,51,.07);transform:translateY(-2px)}
+    .agent-card[aria-pressed="true"]{border-color:var(--burgundy);box-shadow:inset 0 0 0 1px var(--burgundy),0 8px 18px rgba(91,35,51,.08);background:#fffdfd}
+    .agent-card[aria-pressed="true"]:after{content:"";position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+    .agent-card-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+    .agent-icon{width:27px;height:27px;border-radius:8px;background:#f1e9ec;color:var(--burgundy);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+    .agent-card h3{font-size:10px;line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:740;padding-right:6px}
+    .agent-card p{font-size:8.5px;line-height:1.45;color:var(--muted);margin:0}
+    .agent-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+    .agent-tags span{font-size:7px;color:var(--burgundy);background:#f7f1f3;border-radius:4px;padding:3px 5px}
+    .agent-detail{display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,1.8fr);gap:14px;align-items:center;margin-top:10px;padding:11px 13px;border:1px solid #e7dce0;border-radius:12px;background:rgba(244,237,239,.62);min-height:69px}
+    .detail-label{font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#927e85;font-weight:800}
+    .agent-detail h4{font-size:11px;margin:4px 0 0;letter-spacing:-.025em}
+    .agent-detail p{font-size:9px;line-height:1.5;color:var(--muted);margin:0}
+    .outcome-card{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.94);padding:12px 11px;min-height:67px;opacity:0;transform:translateX(10px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);transition-delay:var(--delay,0s);box-shadow:0 5px 14px rgba(42,24,28,.025)}
+    .is-running .outcome-card{opacity:1;transform:translateX(0)}
+    .outcome-icon{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;background:#f2e9e8;color:var(--burgundy);font-size:12px;font-weight:800}
+    .outcome-card h3{font-size:10px;line-height:1.2;margin:1px 0 4px;font-weight:730}
+    .outcome-card p{font-size:8px;color:var(--muted);line-height:1.35;margin:0}
+    .outcome-note{margin-top:12px;padding:12px;border-radius:12px;background:#f4efed;border:1px solid #e8dfdc}
+    .outcome-note strong{display:flex;align-items:center;gap:7px;font-size:9px;color:var(--burgundy)}
+    .outcome-note p{font-size:8.5px;line-height:1.5;color:var(--muted);margin:6px 0 0}
+    .bottom-bar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:15px;padding:0 4px;color:#8a807d;font-size:9px}
+    .bottom-bar strong{color:#6c5e5a;font-weight:700}
+    .cycle{padding:58px 0 78px}
+    .cycle-head{text-align:center;max-width:640px;margin:0 auto 25px}
+    .cycle-head h2{font-size:clamp(26px,3.4vw,39px);letter-spacing:-.06em;line-height:1.08;font-weight:610;margin:13px 0 9px}
+    .cycle-head p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    .cycle-steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;position:relative}
+    .cycle-step{position:relative;padding:13px 10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.72);min-height:94px}
+    .cycle-step:not(:last-child):after{content:"";position:absolute;right:-9px;top:25px;width:9px;height:1px;background:#cbb9bd}
+    .cycle-step b{font-size:8px;color:#9c8d89;letter-spacing:.1em}
+    .cycle-step strong{display:block;margin-top:10px;font-size:10px;line-height:1.25;font-weight:730}
+    .cycle-step small{display:block;margin-top:4px;font-size:8px;line-height:1.4;color:var(--muted)}
+    .cycle-step.active{background:var(--burgundy);border-color:var(--burgundy);color:#fff;box-shadow:0 9px 20px rgba(91,35,51,.13)}
+    .cycle-step.active b,.cycle-step.active small{color:#e6d3d9}
+    .mcp-note{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 21px;border-radius:15px;background:#efe8e9;border:1px solid #e5dadd;margin-top:24px}
+    .mcp-note-copy{display:flex;align-items:center;gap:13px}
+    .mcp-note-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#fff;color:var(--burgundy);font-size:15px;font-weight:800;flex:none}
+    .mcp-note strong{display:block;font-size:11px}
+    .mcp-note p{font-size:9px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+    .mcp-note .soon{font-size:8px}
+    footer{border-top:1px solid rgba(91,35,51,.10);padding:21px 0 28px;color:#897d79;font-size:9px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .footer-brand{font-size:12px;letter-spacing:-.04em;color:var(--ink);font-weight:800}
+    @media(max-width:1120px){
+      .page-shell{width:min(100% - 40px,1050px)}.network-grid{grid-template-columns:minmax(160px,190px) minmax(430px,1fr);gap:22px;min-height:0}.outcome-column{grid-column:1/-1}.outcome-stack{grid-template-columns:repeat(5,minmax(0,1fr))}.outcome-card{min-height:82px}.outcome-note{display:none}.connection-layer{display:block}.cycle-steps{grid-template-columns:repeat(4,1fr);row-gap:9px}.cycle-step:nth-child(4):after{display:none}
+    }
+    @media(max-width:760px){
+      .page-shell{width:calc(100% - 28px)}.topbar{height:66px}.nav{display:none}.hero{grid-template-columns:1fr;padding:54px 0 30px;gap:24px}.hero-side{max-width:440px}.landscape-head{align-items:flex-start;flex-direction:column}.network-panel{padding:15px 12px;border-radius:17px}.flow-legend{gap:10px;flex-wrap:wrap}.legend-item{font-size:8px}.network-grid{grid-template-columns:1fr;gap:21px;padding:17px 1px 2px}.source-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.source-card{min-height:80px}.access-card{margin-top:9px}.core-column{grid-row:2}.outcome-column{grid-column:auto;grid-row:3}.outcome-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.agents-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.agent-card{min-height:104px}.agent-detail{grid-template-columns:1fr;gap:7px}.core-pillars{grid-template-columns:repeat(2,1fr)}.core-top{align-items:flex-start}.core-status{font-size:7px}.bottom-bar{align-items:flex-start;flex-direction:column;gap:8px}.cycle{padding:38px 0 55px}.cycle-steps{grid-template-columns:repeat(2,1fr)}.cycle-step:nth-child(2n):after{display:none}.mcp-note{align-items:flex-start;flex-direction:column}.mcp-note-copy{align-items:flex-start}.footer-inner{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:420px){.source-stack,.outcome-stack{grid-template-columns:1fr}.source-card{min-height:0}.agents-grid{gap:6px}.agent-card{padding:9px;min-height:110px}.agent-card p{font-size:8px}.agent-icon{width:25px;height:25px}.hero-metrics{gap:8px}.metric strong{font-size:22px}.flow-actions{width:100%}.flow-button{flex:1;text-align:center;padding:10px 8px}.core-brand strong{font-size:17px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.source-card,.core-node,.agent-card,.outcome-card{opacity:1!important;transform:none!important}.connection-layer path{opacity:.8!important;stroke-dashoffset:0!important}.connection-layer circle{display:none}}
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="NOVO home"><span class="brand-mark">N</span><span>NOVO</span></a>
+      <nav class="nav" aria-label="Primary navigation"><a href="#landscape">Agent landscape</a><a href="#workflow">Campaign workflow</a><a href="#mcp">MCP access</a></nav>
+      <a class="top-cta" href="mailto:hello@novo.ai?subject=NOVO%20marketing%20platform">Talk to NOVO ↗</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">NOVO · Marketing operating system</span>
+          <h1>One connected system for <em>every part of marketing.</em></h1>
+          <p class="hero-copy">Bring brand knowledge, AI generation, campaign workflows, publishing, cross-platform intelligence and pipeline ROI into one shared operating space. Specialist agents work from the same context, while your team stays in control.</p>
+        </div>
+        <aside class="hero-side" aria-label="NOVO platform overview">
+          <div class="hero-side-label">A connected marketing workspace</div>
+          <div class="hero-metrics">
+            <div class="metric"><strong>08</strong><span>Specialist agents</span></div>
+            <div class="metric"><strong>06</strong><span>Connected source groups</span></div>
+            <div class="metric"><strong>01</strong><span>Campaign record</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="landscape-wrap" id="landscape" aria-labelledby="landscape-heading">
+        <div class="landscape-head">
+          <div><h2 class="landscape-title" id="landscape-heading">The NOVO agent landscape</h2><p class="landscape-sub">Sources connect to shared context. Agents turn context into coordinated marketing work and measurable outcomes.</p></div>
+          <div class="flow-actions"><button class="flow-button" type="button" id="replay">↻ Replay connection flow</button><a class="flow-button primary" href="#workflow">Explore the workflow ↓</a></div>
+        </div>
+
+        <div class="network-panel" id="network-panel">
+          <div class="flow-legend" aria-label="Connection legend">
+            <span class="legend-item"><i class="legend-dot"></i> Connected sources</span>
+            <span class="legend-item"><i class="legend-dot agent"></i> Agent activity</span>
+            <span class="legend-item"><i class="legend-dot outcome"></i> Marketing outcomes</span>
+          </div>
+          <div class="network-grid" id="network-grid">
+            <svg class="connection-layer" id="connection-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+
+            <aside class="source-column" aria-label="Connected marketing sources">
+              <div class="column-heading"><span>01 · Connected sources</span><b>INPUT</b></div>
+              <div class="source-stack">
+                <article class="source-card" data-node="source-brand" style="--delay:.08s">
+                  <div class="source-card-head"><span class="source-icon">B</span><div><h3>Brand & knowledge</h3><p>Approved context and truth</p></div></div>
+                  <div class="source-tags"><span>Guidelines</span><span>Product docs</span><span>Messaging</span></div>
+                </article>
+                <article class="source-card" data-node="source-social" style="--delay:.15s">
+                  <div class="source-card-head"><span class="source-icon">◎</span><div><h3>Social & community</h3><p>Conversation and sentiment</p></div></div>
+                  <div class="source-tags"><span>Instagram</span><span>LinkedIn</span><span>G2</span><span>Product Hunt</span></div>
+                </article>
+                <article class="source-card" data-node="source-content" style="--delay:.22s">
+                  <div class="source-card-head"><span class="source-icon">✳</span><div><h3>Content & web</h3><p>Assets and owned channels</p></div></div>
+                  <div class="source-tags"><span>Canva</span><span>Webflow</span><span>CMS</span></div>
+                </article>
+                <article class="source-card" data-node="source-ads" style="--delay:.29s">
+                  <div class="source-card-head"><span class="source-icon">↗</span><div><h3>Ads & analytics</h3><p>Reach through conversion</p></div></div>
+                  <div class="source-tags"><span>Google Ads</span><span>Meta</span><span>GA4</span><span>Amplitude</span></div>
+                </article>
+                <article class="source-card" data-node="source-crm" style="--delay:.36s">
+                  <div class="source-card-head"><span class="source-icon">◉</span><div><h3>Customer & pipeline</h3><p>Leads through revenue</p></div></div>
+                  <div class="source-tags"><span>HubSpot</span><span>Salesforce</span><span>CRM</span></div>
+                </article>
+                <article class="source-card" data-node="source-work" style="--delay:.43s">
+                  <div class="source-card-head"><span class="source-icon">▤</span><div><h3>Work & operations</h3><p>People, tasks and plans</p></div></div>
+                  <div class="source-tags"><span>Asana</span><span>Jira</span><span>Sheets</span></div>
+                </article>
+              </div>
+              <div class="access-card">
+                <div class="access-card-top"><strong>External AI access · MCP</strong><span class="soon">Coming soon</span></div>
+                <p>Use approved NOVO knowledge and actions from your preferred AI assistants, with scoped permissions.</p>
+              </div>
+            </aside>
+
+            <section class="core-column" aria-label="NOVO shared intelligence and specialist agents">
+              <div class="core-node" data-node="core">
+                <div class="core-top">
+                  <div class="core-brand"><span class="core-mark">N</span><div><strong>NOVO</strong><small>Shared marketing intelligence</small></div></div>
+                  <span class="core-status"><i></i> Human-led · AI-powered</span>
+                </div>
+                <p class="core-description">One shared context for the brand, campaigns, customers and business outcomes. Every agent works from the same connected record, evidence and permissions.</p>
+                <div class="core-pillars">
+                  <div class="core-pillar"><b>Brand Brain</b><span>Voice, facts, strategy</span></div>
+                  <div class="core-pillar"><b>Campaign Graph</b><span>Assets, channels, activity</span></div>
+                  <div class="core-pillar"><b>Integrity & evidence</b><span>Consistency and provenance</span></div>
+                  <div class="core-pillar"><b>Governed actions</b><span>Approvals and audit trail</span></div>
+                </div>
+              </div>
+
+              <div class="agents-heading"><span>02 · Specialist agents</span><small>Select an agent to inspect its role</small></div>
+              <div class="agents-grid" id="agents-grid">
+                <button class="agent-card" type="button" data-node="agent-brand" data-name="Brand Guardian" data-role="Protects a consistent brand across every generated asset and channel." data-detail="Checks voice, positioning, terminology, approved product claims and platform-specific variations against the shared Brand Brain. Flags unsupported claims and explains what needs review before content is approved." data-tags="Voice consistency|Claims check" style="--delay:.78s" aria-pressed="true">
+                  <span class="agent-card-top"><span class="agent-icon">✧</span><h3>Brand Guardian</h3></span><p>Keep every message recognisably on-brand.</p><span class="agent-tags"><span>Voice</span><span>Accuracy</span></span>
+                </button>
+                <button class="agent-card" type="button" data-node="agent-research" data-name="Research & Knowledge" data-role="Finds the right information across the connected marketing ecosystem." data-detail="Searches approved documents, historical campaigns, social conversations, reviews, Product Hunt discussions and internal records. Returns source links, dates and relevant context rather than an unsupported answer." data-tags="Unified search|Source-backed answers" style="--delay:.86s" aria-pressed="false">
+                  <span class="agent-card-top"><span class="agent-icon">⌕</span><h3>Research & Knowledge</h3></span><p>Find the detail and evidence behind the work.</p><span class="agent-tags"><span>Search</span><span>Research</span></span>
+                </button>
+                <button class="agent-card" type="button" data-node="agent-content" data-name="Content Studio" data-role="Turns briefs and brand context into ready-to-review content." data-detail="Generates campaign concepts, social copy, email, landing-page content and creative directions. Produces channel-specific variants from one approved message, preserving campaign relationships and version history." data-tags="AI generation|Multi-channel variants" style="--delay:.94s" aria-pressed="false">
+                  <span class="agent-card-top"><span class="agent-icon">✳</span><h3>Content Studio</h3></span><p>Generate campaigns and channel-ready variations.</p><span class="agent-tags"><span>Generate</span><span>Adapt</span></span>
+                </button>
+                <button class="agent-card" type="button" data-node="agent-strategy" data-name="Campaign Strategist" data-role="Plans campaign work around objectives, audiences and measurable goals." data-detail="Builds campaign briefs, audience and channel plans, message themes, timelines and measurement frameworks. Connects each planned campaign to a clear objective, budget, owner and expected outcome." data-tags="Campaign planning|Objectives and briefs" style="--delay:1.02s" aria-pressed="false">
+                  <span class="agent-card-top"><span class="agent-icon">◈</span><h3>Campaign Strategist</h3></span><p>Turn objectives into coordinated campaign plans.</p><span class="agent-tags"><span>Briefs</span><span>Planning</span></span>
+                </button>
+                <button class="agent-card" type="button" data-node="agent-publishing" data-name="Publishing Orchestrator" data-role="Coordinates reviews, calendars, scheduling and publishing." data-detail="Maintains the unified content calendar, routes approvals, checks platform requirements, schedules supported channels and records publish status and canonical URLs against the campaign. Human approval remains configurable." data-tags="Approvals and calendar|Publishing status" style="--delay:1.10s" aria-pressed="false">
+                  <span class="agent-card-top"><span class="agent-icon">◷</span><h3>Publishing Orchestrator</h3></span><p>Coordinate approvals, scheduling and publishing.</p><span class="agent-tags"><span>Calendar</span><span>Publish</span></span>
+                </button>
+                <button class="agent-card" type="button" data-node="agent-performance" data-name="Performance Analyst" data-role="Explains what is working across channels, campaigns and content." data-detail="Combines supported platform metrics, checks definitions and freshness, compares performance and surfaces trends or anomalies. Separates observed facts from hypotheses and shows which sources support each finding." data-tags="Cross-platform analysis|Integrity checks" style="--delay:1.18s" aria-pressed="false">
+                  <span class="agent-card-top"><span class="agent-icon">⌁</span><h3>Performance Analyst</h3></span><p>Analyse activity and identify what is changing.</p><span class="agent-tags"><span>Analytics</span><span>Integrity</span></span>
+                </button>
+                <button class="agent-card" type="button" data-node="agent-pipeline" data-name="Pipeline & ROI Analyst" data-role="Connects campaign investment to leads, opportunities and revenue." data-detail="Records costs and campaign touchpoints, connects them with CRM lifecycle and revenue data, and reports pipeline created, pipeline influenced, customer acquisition costs and modelled ROI with attribution caveats clearly shown." data-tags="Pipeline tracking|ROI and attribution" style="--delay:1.26s" aria-pressed="false">
+                  <span class="agent-card-top"><span class="agent-icon">↗</span><h3>Pipeline & ROI</h3></span><p>Trace marketing investment through to business value.</p><span class="agent-tags"><span>Pipeline</span><span>ROI</span></span>
+                </button>
+                <button class="agent-card" type="button" data-node="agent-market" data-name="Market Intelligence" data-role="Turns customer, competitor and market signals into useful context." data-detail="Monitors available market and customer signals from social channels, review platforms, launch communities and competitor sources. Connects external sentiment with product positioning and campaign performance." data-tags="Social and review signals|Competitor context" style="--delay:1.34s" aria-pressed="false">
+                  <span class="agent-card-top"><span class="agent-icon">◎</span><h3>Market Intelligence</h3></span><p>Understand customer voice and market movement.</p><span class="agent-tags"><span>Listening</span><span>Competitors</span></span>
+                </button>
+              </div>
+              <div class="agent-detail" aria-live="polite">
+                <div><div class="detail-label">Selected specialist</div><h4 id="detail-title">Brand Guardian</h4></div>
+                <p id="detail-copy">Checks voice, positioning, terminology, approved product claims and platform-specific variations against the shared Brand Brain. Flags unsupported claims and explains what needs review before content is approved.</p>
+              </div>
+            </section>
+
+            <aside class="outcome-column" aria-label="Marketing outcomes">
+              <div class="column-heading"><span>03 · What moves forward</span><b>OUTCOMES</b></div>
+              <div class="outcome-stack">
+                <article class="outcome-card" data-node="out-brand" style="--delay:1.35s"><span class="outcome-icon">✓</span><div><h3>Consistent brand</h3><p>One source of truth across channels</p></div></article>
+                <article class="outcome-card" data-node="out-content" style="--delay:1.43s"><span class="outcome-icon">✳</span><div><h3>Content at scale</h3><p>Generated, adapted and approved</p></div></article>
+                <article class="outcome-card" data-node="out-publish" style="--delay:1.51s"><span class="outcome-icon">◷</span><div><h3>Coordinated publishing</h3><p>One calendar, connected channels</p></div></article>
+                <article class="outcome-card" data-node="out-insight" style="--delay:1.59s"><span class="outcome-icon">⌁</span><div><h3>Clearer decisions</h3><p>Cross-platform, evidence-backed insight</p></div></article>
+                <article class="outcome-card" data-node="out-roi" style="--delay:1.67s"><span class="outcome-icon">↗</span><div><h3>Visible pipeline & ROI</h3><p>Campaign activity connected to value</p></div></article>
+              </div>
+              <div class="outcome-note"><strong>↺ A learning system</strong><p>Results and decisions feed the next brief, so future campaigns start with better context.</p></div>
+            </aside>
+          </div>
+          <div class="bottom-bar"><span><strong>One campaign record</strong> connects brief → content → publishing → performance → pipeline.</span><span>Human approvals · source evidence · execution history</span></div>
+        </div>
+      </section>
+
+      <section class="cycle" id="workflow">
+        <div class="cycle-head"><span class="eyebrow">The connected campaign lifecycle</span><h2>From the first idea to the business result.</h2><p>Every stage works from the same brand context and campaign record, so work and outcomes stay connected.</p></div>
+        <div class="cycle-steps" aria-label="Campaign lifecycle steps">
+          <div class="cycle-step"><b>01</b><strong>Understand</strong><small>Search brand and market context</small></div>
+          <div class="cycle-step"><b>02</b><strong>Plan</strong><small>Brief, audience and objectives</small></div>
+          <div class="cycle-step"><b>03</b><strong>Create</strong><small>Generate on-brand content</small></div>
+          <div class="cycle-step"><b>04</b><strong>Approve</strong><small>Review and validate</small></div>
+          <div class="cycle-step"><b>05</b><strong>Schedule</strong><small>Coordinate channel calendar</small></div>
+          <div class="cycle-step"><b>06</b><strong>Publish</strong><small>Record channel activity</small></div>
+          <div class="cycle-step active"><b>07</b><strong>Measure</strong><small>Analyse pipeline and ROI</small></div>
+          <div class="cycle-step"><b>08</b><strong>Learn</strong><small>Improve the next campaign</small></div>
+        </div>
+        <div class="mcp-note" id="mcp">
+          <div class="mcp-note-copy"><span class="mcp-note-icon">⌘</span><div><strong>NOVO context, available where work happens.</strong><p>MCP access is planned to let external AI assistants search authorised NOVO knowledge and invoke permitted workflows, while NOVO remains the system of record.</p></div></div>
+          <span class="soon">MCP · Coming soon</span>
+        </div>
+      </section>
+    </main>
+    <footer><div class="footer-inner"><span class="footer-brand">NOVO · AI × HI for business</span><span>Human-led. AI-powered. Decision-driven.</span><span>Marketing agent landscape · Concept preview</span></div></footer>
+  </div>
+
+  <script>
+    (() => {
+      const network = document.getElementById('network-grid');
+      const panel = document.getElementById('network-panel');
+      const svg = document.getElementById('connection-layer');
+      const replay = document.getElementById('replay');
+      const ns = 'http://www.w3.org/2000/svg';
+      const edges = [
+        ...['brand','social','content','ads','crm','work'].map(key => ({from:`source-${key}`,to:'core',kind:'source'})),
+        ...['brand','research','content','strategy','publishing','performance','pipeline','market'].map(key => ({from:'core',to:`agent-${key}`,kind:'agent'})),
+        {from:'agent-brand',to:'out-brand',kind:'outcome'},
+        {from:'agent-content',to:'out-content',kind:'outcome'},
+        {from:'agent-publishing',to:'out-publish',kind:'outcome'},
+        {from:'agent-performance',to:'out-insight',kind:'outcome'},
+        {from:'agent-pipeline',to:'out-roi',kind:'outcome'},
+        {from:'agent-market',to:'out-insight',kind:'outcome'},
+        {from:'agent-research',to:'out-brand',kind:'outcome'},
+        {from:'agent-strategy',to:'out-roi',kind:'outcome'}
+      ];
+      let resizeTimer;
+
+      function pointFor(el, side, base) {
+        const r = el.getBoundingClientRect();
+        const b = base.getBoundingClientRect();
+        const x = r.left - b.left;
+        const y = r.top - b.top;
+        if (side === 'left') return {x, y:y + r.height/2};
+        if (side === 'right') return {x:x + r.width, y:y + r.height/2};
+        if (side === 'top') return {x:x + r.width/2, y};
+        return {x:x + r.width/2, y:y + r.height};
+      }
+      function curve(a,b,kind){
+        const dx=b.x-a.x, dy=b.y-a.y;
+        let c1,c2;
+        if (Math.abs(dx) >= Math.abs(dy)*.62) {
+          const bend=Math.max(35,Math.abs(dx)*.42);
+          c1={x:a.x+(dx>=0?bend:-bend),y:a.y};
+          c2={x:b.x-(dx>=0?bend:-bend),y:b.y};
+        } else {
+          const bend=Math.max(28,Math.abs(dy)*.42);
+          c1={x:a.x,y:a.y+(dy>=0?bend:-bend)};
+          c2={x:b.x,y:b.y-(dy>=0?bend:-bend)};
+        }
+        if(kind==='agent'){
+          c1={x:a.x,y:a.y+Math.max(24,dy*.34)};
+          c2={x:b.x,y:b.y-Math.max(20,dy*.3)};
+        }
+        return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${c1.x.toFixed(1)} ${c1.y.toFixed(1)}, ${c2.x.toFixed(1)} ${c2.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      }
+      function drawConnections(){
+        if(!network || !svg) return;
+        const rect=network.getBoundingClientRect();
+        if(!rect.width || !rect.height) return;
+        svg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
+        svg.setAttribute('width',rect.width);
+        svg.setAttribute('height',rect.height);
+        svg.innerHTML='';
+        edges.forEach((edge,i)=>{
+          const from=network.querySelector(`[data-node="${edge.from}"]`);
+          const to=network.querySelector(`[data-node="${edge.to}"]`);
+          if(!from || !to) return;
+          const stackLayout=window.matchMedia('(max-width: 760px)').matches;
+          let startSide,endSide;
+          if(edge.kind==='source') {startSide=stackLayout?'bottom':'right';endSide=stackLayout?'top':'left';}
+          else if(edge.kind==='agent') {startSide='bottom';endSide='top';}
+          else {startSide=stackLayout?'bottom':'right';endSide=stackLayout?'top':'left';}
+          const a=pointFor(from,startSide,network),b=pointFor(to,endSide,network);
+          const d=curve(a,b,edge.kind);
+          const path=document.createElementNS(ns,'path');
+          path.setAttribute('d',d);
+          path.setAttribute('class',`edge ${edge.kind==='agent'?'signal':''}`);
+          path.style.animationDelay=`${edge.kind==='source'?0.15+i*.055:edge.kind==='agent'?.8+i*.07:1.35+i*.06}s`;
+          svg.appendChild(path);
+          const pulse=document.createElementNS(ns,'circle');
+          pulse.setAttribute('r',edge.kind==='agent'?'2.3':'2');
+          pulse.setAttribute('class','signal-pulse');
+          const motion=document.createElementNS(ns,'animateMotion');
+          motion.setAttribute('dur',`${2.7+(i%4)*.35}s`);
+          motion.setAttribute('begin',`${.4+(i%5)*.22}s`);
+          motion.setAttribute('repeatCount','indefinite');
+          motion.setAttribute('path',d);
+          pulse.appendChild(motion);
+          svg.appendChild(pulse);
+        });
+        if(panel.classList.contains('is-running')) svg.querySelectorAll('path').forEach(p=>p.classList.add('drawn'));
+      }
+      function runFlow(){
+        panel.classList.remove('is-running');
+        svg.querySelectorAll('path').forEach(p=>p.classList.remove('drawn'));
+        // Restart the staged reveals and line-drawing animations.
+        void panel.offsetWidth;
+        drawConnections();
+        requestAnimationFrame(()=>{
+          panel.classList.add('is-running');
+          svg.querySelectorAll('path').forEach(p=>p.classList.add('drawn'));
+        });
+      }
+      replay.addEventListener('click',runFlow);
+
+      const agentButtons=[...document.querySelectorAll('.agent-card')];
+      const detailTitle=document.getElementById('detail-title');
+      const detailCopy=document.getElementById('detail-copy');
+      agentButtons.forEach(button=>button.addEventListener('click',()=>{
+        agentButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        detailTitle.textContent=button.dataset.name;
+        detailCopy.textContent=button.dataset.detail;
+      }));
+
+      const observer = ('IntersectionObserver' in window) ? new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            drawConnections();
+            panel.classList.add('is-running');
+            svg.querySelectorAll('path').forEach(p=>p.classList.add('drawn'));
+            observer.disconnect();
+          }
+        });
+      },{threshold:.08}) : null;
+      if(observer) observer.observe(panel); else {panel.classList.add('is-running');}
+      if('ResizeObserver' in window){
+        const ro=new ResizeObserver(()=>{
+          clearTimeout(resizeTimer);
+          resizeTimer=setTimeout(drawConnections,80);
+        });
+        ro.observe(network);
+      } else window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawConnections,120)});
+      window.addEventListener('load',drawConnections,{once:true});
+      // Draw once after fonts/layout settle; the observer starts the animation on scroll.
+      setTimeout(drawConnections,120);
+    })();
+  </script>
+</body>
+</html>

@@ -1,126 +1,94 @@
 import React from "react";
-import { motion } from "framer-motion";
+import Products from "./Products";
 
-interface Feature {
-  icon: string;
-  title: string;
-  description: string;
-  colorClass: string;
-}
+const features = [
+  { tag: "01 / Knowledge", title: "Company Brain", body: "Shared organizational knowledge, strategy, policies and institutional memory." },
+  { tag: "02 / Workspaces", title: "Workspace Intelligence", body: "Specialized context, knowledge and operating environments for every team." },
+  { tag: "03 / AI workforce", title: "Intelligent Agents", body: "Agents that research, analyse, monitor and execute authorized work." },
+  { tag: "04 / Connectivity", title: "MCP & Integrations", body: "Connect business applications, AI models, data sources and external tools." },
+  { tag: "05 / Governance", title: "Decision & Governance", body: "Human approvals, policies, permissions and accountability at every step." },
+  { tag: "06 / Financial", title: "Financial Intelligence", body: "Understand usage, allocate shared budgets and govern consumption." },
+];
 
-const Features: React.FC = () => {
-  const features: Feature[] = [
-    {
-      icon: '🤖',
-      title: 'AI-Powered Analytics',
-      description: 'Advanced machine learning algorithms analyze your data to provide actionable insights and predictions.',
-      colorClass: 'bg-violet-500/15 border border-violet-400/30'
-    },
-    {
-      icon: '📊',
-      title: 'Real-Time Dashboard',
-      description: 'Monitor your campaigns, track performance, and make data-driven decisions with our intuitive dashboard.',
-      colorClass: 'bg-emerald-300/15 border border-emerald-200/25'
-    },
-    {
-      icon: '🎯',
-      title: 'Smart Targeting',
-      description: 'Reach the right audience at the right time with precision targeting powered by AI algorithms.',
-      colorClass: 'bg-violet-500/15 border border-violet-400/30'
-    },
-    {
-      icon: '⚡',
-      title: 'Automation Tools',
-      description: 'Streamline your workflow with intelligent automation that saves time and increases efficiency.',
-      colorClass: 'bg-emerald-300/15 border border-emerald-200/25'
-    },
-    {
-      icon: '📱',
-      title: 'Multi-Channel',
-      description: 'Manage all your marketing channels from one platform - social media, email, ads, and more.',
-      colorClass: 'bg-violet-500/15 border border-violet-400/30'
-    },
-    {
-      icon: '🔒',
-      title: 'Enterprise Security',
-      description: 'Bank-level security ensures your data and campaigns are protected with advanced encryption.',
-      colorClass: 'bg-emerald-300/15 border border-emerald-200/25'
-    }
-  ];
+const cycle = [
+  { t: "01 — Observe", b: "Bring together signals from your business, customers, teams and applications." },
+  { t: "02 — Understand", b: "Connect information, investigate patterns and uncover opportunities." },
+  { t: "03 — Decide", b: "Evaluate options and trade-offs with human judgment and AI-supported insight." },
+  { t: "04 — Execute", b: "Coordinate people, agents, workflows and connected applications." },
+  { t: "05 — Learn", b: "Measure outcomes and improve future decisions with organizational learning." },
+];
 
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.1 } },
-  };
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 },
-  };
-
-  return (
-    <motion.section
-      id="features"
-      className="section-padding bg-transparent"
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      <div className="container-max">
-        {/* Section Header */}
-        <motion.div variants={item} className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-slate-100 mb-4">
-            Powerful Features for <span className="gradient-text">Modern Marketing</span>
-          </h2>
-          <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-5">
-            Everything you need to create, manage, and optimize your marketing campaigns 
-            with the power of artificial intelligence.
-          </p>
-          <div className="agent-status mx-auto w-fit">
-            <span className="agent-status-dot"></span>
-            AGENT STATUS: ACTIVE
-          </div>
-        </motion.div>
-
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <motion.div 
-              key={index}
-              whileHover={{ scale: 1.02, y: -5 }}
-              whileTap={{ scale: 0.98 }}
-              className="aksha-glass-light rounded-2xl p-6 hover:border-orange-500/20 transition-colors aksha-will-change"
-              style={{animationDelay: `${index * 0.1}s`}}
-            >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg mb-4 ${feature.colorClass}`}>
-                <span className="text-2xl">{feature.icon}</span>
-              </div>
-              <h3 className="text-xl font-semibold text-slate-900 mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-slate-600 leading-relaxed">
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-12 max-w-xl mx-auto chart-grid">
-          <svg viewBox="0 0 320 90" className="w-full h-24">
-            <path className="chart-fill" d="M0 82 L40 70 L80 72 L120 56 L160 46 L200 38 L240 28 L280 20 L320 12 L320 90 L0 90 Z" />
-            <path className="chart-line" d="M0 82 L40 70 L80 72 L120 56 L160 46 L200 38 L240 28 L280 20 L320 12" />
-          </svg>
-        </div>
-
-        {/* Bottom CTA */}
-        <motion.div variants={item} className="text-center mt-16">
-          <motion.button whileHover={{ scale: 1.02, y: -5 }} whileTap={{ scale: 0.98 }} className="btn-primary text-lg px-8 py-4 aksha-will-change">
-            Explore All Features
-          </motion.button>
-        </motion.div>
+const Features: React.FC = () => (
+  <>
+    <section className="lp-band lp-band-white">
+    <div className="lp-about lp-section lp-shell" id="company">
+      <div className="lp-head" style={{ marginBottom: 20 }}>
+        <span className="lp-kicker">A different way to work</span>
       </div>
-    </motion.section>
-  );
-};
+      <p className="lp-statement">
+        Businesses don't need more disconnected tools. They need a better way to connect{" "}
+        <span>what they know, what they decide and what they do.</span>
+      </p>
+      <div className="lp-split">
+        <article className="lp-card-int">
+          <div className="lp-icon" aria-hidden="true">◎</div>
+          <h3>Human Intelligence</h3>
+          <p>Experience, judgment, creativity and context. The ability to understand complexity, set direction and take responsibility for consequential decisions.</p>
+          <div className="lp-tags">
+            {["Experience", "Judgment", "Strategy", "Accountability"].map((t) => <span key={t} className="lp-tag">{t}</span>)}
+          </div>
+        </article>
+        <article className="lp-card-int ai">
+          <div className="lp-icon" aria-hidden="true">✳</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Analysis, research, pattern recognition and automation. The ability to process information, coordinate work and scale business capabilities.</p>
+          <div className="lp-tags">
+            {["Analysis", "Research", "Automation", "Execution"].map((t) => <span key={t} className="lp-tag">{t}</span>)}
+          </div>
+        </article>
+      </div>
+    </div>
+    </section>
+
+    <section className="lp-band lp-band-dark lp-platform" id="platform">
+      <div className="lp-shell">
+      <div className="lp-head">
+        <span className="lp-kicker">One connected ecosystem</span>
+        <h2 className="lp-h2">Everything your business needs to move forward.</h2>
+        <p className="lp-copy">A unified operating system connecting organizational knowledge, business intelligence, AI capabilities and governed execution.</p>
+      </div>
+      <div className="lp-feature-grid">
+        {features.map((f) => (
+          <article key={f.title} className="lp-feature">
+            <small>{f.tag}</small>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </article>
+        ))}
+      </div>
+      </div>
+    </section>
+
+    <Products />
+
+    <section className="lp-band lp-band-base">
+    <div className="lp-section lp-shell" id="how">
+      <div className="lp-head">
+        <span className="lp-kicker">The intelligence-to-action cycle</span>
+        <h2 className="lp-h2">Insight is only the beginning.</h2>
+        <p className="lp-copy">Aika connects the full journey from understanding what is happening to learning from what happens next.</p>
+      </div>
+      <div className="lp-cycle">
+        {cycle.map((s) => (
+          <article key={s.t} className="lp-step">
+            <b>{s.t}</b>
+            <p>{s.b}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+    </section>
+  </>
+);
 
 export default Features;

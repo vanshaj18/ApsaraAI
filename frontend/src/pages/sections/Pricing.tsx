@@ -44,21 +44,21 @@ const CheckIcon = ({ highlight }: { highlight: boolean }) => (
     fill="none"
     stroke="currentColor"
     strokeWidth="2"
-    className={`w-5 h-5 flex-shrink-0 ${highlight ? "text-violet-400" : "text-slate-500"}`}
+    className={`w-5 h-5 flex-shrink-0 ${highlight ? "text-ink" : "text-brand-neutral"}`}
   >
     <path d="M5 12l4 4L19 6" />
   </svg>
 );
 
 const TagIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4 text-violet-300">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4 text-ink">
     <path d="M20 10l-8 8-8-8V4h6l10 10z" />
     <circle cx="7.5" cy="7.5" r="1.2" />
   </svg>
 );
 
 const TrendingDownIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="text-violet-300 w-4 h-4">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="text-ink w-4 h-4">
     <path d="M3 7h6v6" />
     <path d="M3 13l7-7 4 4 7-7" />
   </svg>
@@ -116,32 +116,32 @@ const Pricing: React.FC = () => {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-center gap-2 mb-12 bg-slate-900/70 py-2 rounded-md w-fit mx-auto px-6 border border-violet-500/20 backdrop-blur">
+        <div className="flex items-center justify-center gap-2 mb-12 bg-surface py-2 rounded-md w-fit mx-auto px-6 border border-line backdrop-blur">
           <TagIcon />
-          <span className="text-xs font-bold text-violet-300 uppercase tracking-tight">
+          <span className="text-xs font-semibold text-ink uppercase tracking-tight">
             Launch Offer: 50% OFF your first month with code {DISCOUNT_CODE}
           </span>
         </div>
 
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl heading-serif mb-6 tracking-tight">Invest in Your Story</h2>
+          <h2 className="text-data md:text-5xl text-card-title mb-6 tracking-tight">Invest in Your Story</h2>
 
           <div className="flex items-center justify-center gap-4 mb-8">
-            <span className={`text-sm font-bold ${!isYearly ? "text-slate-100" : "text-slate-500"}`}>Monthly</span>
+            <span className={`text-sm font-semibold ${!isYearly ? "text-ink" : "text-brand-neutral"}`}>Monthly</span>
             <button
               onClick={() => setIsYearly(!isYearly)}
-                className="relative w-14 h-7 bg-slate-800 rounded-full p-1 transition-colors flex items-center"
+                className="relative w-14 h-7 bg-brand-background rounded-full p-1 transition-colors flex items-center"
               aria-label="Toggle yearly pricing"
             >
               <span
-                className={`w-5 h-5 bg-slate-100 rounded-full shadow-md transition-transform duration-300 ${
+                className={`w-5 h-5 bg-surface rounded-full shadow-md transition-transform duration-300 ${
                   isYearly ? "translate-x-7" : "translate-x-0"
                 }`}
               />
             </button>
             <div className="flex items-center gap-2">
-              <span className={`text-sm font-bold ${isYearly ? "text-slate-100" : "text-slate-500"}`}>Yearly</span>
-              <span className="bg-violet-500/15 text-violet-300 border border-violet-500/30 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
+              <span className={`text-sm font-semibold ${isYearly ? "text-ink" : "text-brand-neutral"}`}>Yearly</span>
+              <span className="bg-brand-background text-ink border border-line text-[10px] font-medium px-2 py-0.5 rounded-full uppercase">
                 Save 20%
               </span>
             </div>
@@ -156,39 +156,39 @@ const Pricing: React.FC = () => {
               whileTap={{ scale: 0.98 }}
               className={`relative p-7 rounded-lg border transition-colors duration-200 flex flex-col ${
                 tier.highlight
-                  ? "aksha-glass-dark border-violet-500 min-h-[640px] z-10"
-                  : "aksha-glass-dark border-violet-500/20 hover:border-violet-400/40 min-h-[620px]"
+                  ? "card border-brand-primary min-h-[640px] z-10"
+                  : "card border-line hover:border-brand-primary min-h-[620px]"
               }`}
             >
               {tier.highlight && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-violet-600 text-slate-100 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border border-violet-300/40">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-primary text-ink px-3 py-1 rounded-md text-xs font-semibold uppercase tracking-wider border border-line">
                   Best Value
                 </div>
               )}
 
               <div className="mb-8">
-                <div className={tier.highlight ? "text-violet-400" : "text-slate-400"}>{tier.icon}</div>
-                <h3 className="text-2xl heading-serif text-slate-100">{tier.name}</h3>
+                <div className={tier.highlight ? "text-ink" : "text-brand-neutral"}>{tier.icon}</div>
+                <h3 className="text-section text-card-title text-ink">{tier.name}</h3>
 
                 <div className="mt-4 flex flex-col h-20 justify-center transition-all duration-300">
                   {!isYearly && tier.monthlyPrice > 0 ? (
                     <div className="transition-opacity duration-300">
                       <div className="flex items-baseline gap-2">
-                        <span className="text-4xl font-bold tracking-tight text-slate-100">${tier.discountedMonthly}</span>
-                        <span className="text-slate-500 line-through text-lg font-medium">${tier.monthlyPrice}</span>
+                        <span className="text-data font-semibold tracking-tight text-ink">${tier.discountedMonthly}</span>
+                        <span className="text-brand-neutral line-through text-body font-medium">${tier.monthlyPrice}</span>
                       </div>
-                      <p className="text-[10px] font-black text-violet-300 uppercase tracking-tight mt-1">First month only</p>
+                      <p className="text-[10px] font-medium text-ink uppercase tracking-tight mt-1">First month only</p>
                     </div>
                   ) : (
                     <div className="transition-opacity duration-300">
                       <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-bold tracking-tight text-slate-100">
+                        <span className="text-data font-semibold tracking-tight text-ink">
                           ${isYearly ? getYearlyPerMonth(tier.monthlyPrice) : tier.monthlyPrice}
                         </span>
-                        <span className="text-slate-400 font-medium">/mo</span>
+                        <span className="text-brand-neutral font-medium">/mo</span>
                       </div>
                       {isYearly && tier.monthlyPrice > 0 && (
-                        <p className="text-[10px] font-bold text-violet-300 uppercase tracking-tight mt-1">
+                        <p className="text-[10px] font-semibold text-ink uppercase tracking-tight mt-1">
                           Billed as ${getYearlyTotal(tier.monthlyPrice)} / year
                         </p>
                       )}
@@ -196,13 +196,13 @@ const Pricing: React.FC = () => {
                   )}
                 </div>
 
-                <p className="mt-4 text-sm text-slate-400 leading-relaxed">{tier.description}</p>
+                <p className="mt-4 text-sm text-brand-neutral leading-relaxed">{tier.description}</p>
               </div>
 
               {isYearly && tier.monthlyPrice > 0 && (
-                <div className="mb-6 p-3 bg-slate-900/75 rounded-md border border-violet-500/25 flex items-center gap-3">
+                <div className="mb-6 p-3 bg-brand-background rounded-md border border-line flex items-center gap-3">
                   <TrendingDownIcon />
-                  <span className="text-xs font-bold text-violet-300 uppercase tracking-tight">
+                  <span className="text-xs font-semibold text-ink uppercase tracking-tight">
                     Save ${getSavings(tier.monthlyPrice)} yearly
                   </span>
                 </div>
@@ -210,14 +210,14 @@ const Pricing: React.FC = () => {
 
               <ul className="space-y-4 mb-10 flex-1">
                 {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-slate-300">
+                  <li key={feature} className="flex items-start gap-3 text-sm text-brand-neutral">
                     <CheckIcon highlight={tier.highlight} />
                     {feature}
                   </li>
                 ))}
               </ul>
 
-              <motion.button whileHover={{ scale: 1.02, y: -5 }} whileTap={{ scale: 0.98 }} className={`w-full py-3 rounded-md font-bold ${tier.highlight ? "btn-primary" : "btn-secondary"} aksha-will-change`}>
+              <motion.button whileHover={{ scale: 1.02, y: -5 }} whileTap={{ scale: 0.98 }} className={`w-full py-3 rounded-md font-semibold ${tier.highlight ? "btn-primary" : "btn-secondary"} `}>
                 {tier.cta}
               </motion.button>
             </motion.div>

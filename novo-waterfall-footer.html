@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4f3">
+<title>NOVO — Human Intelligence × Artificial Intelligence</title>
+<meta name="description" content="NOVO connects human intelligence, artificial intelligence, business knowledge and execution in one operating system.">
+<style>
+  :root{
+    --burgundy:#5b2333;
+    --paper:#f7f4f3;
+    --ink:#211d1d;
+    --muted:#756c69;
+    --line:#e8e1de;
+    --charcoal:#564d4a;
+    --red:#f24333;
+    --white:#fff;
+    --radius:22px;
+    --shadow:0 18px 55px rgba(32,22,24,.08);
+    --font:"Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  .shell{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .site-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(86,77,74,.12)}
+  .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:720;letter-spacing:-1.2px;color:var(--burgundy)}
+  .brand-mark{width:27px;height:27px;border:2px solid var(--burgundy);border-radius:9px;display:grid;place-items:center;font-size:15px;font-weight:800;transform:rotate(-7deg)}
+  .nav{display:flex;align-items:center;gap:31px;font-size:13px;color:#514947}
+  .nav a:hover{color:var(--burgundy)}
+  .header-actions{display:flex;align-items:center;gap:12px}
+  .login{font-size:13px;color:var(--charcoal);padding:11px 15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:11px;border:1px solid transparent;font-size:13px;font-weight:620;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(41,24,29,.12)}
+  .btn-primary{background:var(--burgundy);color:white}
+  .btn-secondary{background:#fff;border-color:var(--line);color:var(--ink)}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:rgba(255,255,255,.72);font-size:10px;font-weight:680;letter-spacing:.09em;text-transform:uppercase;color:var(--charcoal)}
+  .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--burgundy);box-shadow:0 0 0 4px rgba(91,35,51,.1)}
+  .hero{position:relative;text-align:center;padding:76px 0 0;overflow:hidden}
+  .hero:before{content:"";position:absolute;z-index:-1;left:-15%;right:-15%;top:180px;height:420px;background:radial-gradient(ellipse at 50% 55%,rgba(91,35,51,.075),transparent 63%);pointer-events:none}
+  h1{max-width:900px;margin:23px auto 17px;font-size:clamp(42px,6.1vw,76px);line-height:.99;letter-spacing:-.075em;font-weight:590}
+  h1 .accent{color:var(--burgundy)}
+  .hero-copy{max-width:680px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.75}
+  .hero-actions{display:flex;justify-content:center;gap:12px;margin-top:27px}
+  .hero-art{position:relative;margin:48px auto 0;max-width:1040px;height:330px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero-art:before{content:"";position:absolute;inset:15% 0 0;background:repeating-radial-gradient(ellipse at 50% 90%,transparent 0 22px,rgba(91,35,51,.055) 23px 24px,transparent 25px 42px);opacity:.55}
+  .hero-art img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 52%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.08);mask-image:linear-gradient(to bottom,transparent 0%,black 13%,black 82%,transparent 100%)}
+  .hero-caption{font-size:11px;color:#8a817e;letter-spacing:.03em;margin-top:-7px}
+  .trust{padding:44px 0 66px;text-align:center}
+  .trust-label{font-size:12px;color:var(--muted);margin-bottom:24px}
+  .logo-row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:center}
+  .logo-word{font-size:15px;font-weight:720;letter-spacing:-.5px;color:#77706d;display:flex;align-items:center;justify-content:center;gap:8px}
+  .logo-symbol{width:19px;height:19px;border:2px solid currentColor;border-radius:50%;display:inline-block;position:relative}
+  .logo-symbol:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:currentColor;left:5px;top:5px}
+  section{padding:86px 0}
+  .section-head{max-width:720px;margin:0 auto 42px;text-align:center}
+  .kicker{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--burgundy);font-weight:750}
+  h2{font-size:clamp(32px,4.2vw,51px);line-height:1.08;letter-spacing:-.065em;font-weight:580;margin:15px 0}
+  .section-copy{font-size:15px;line-height:1.8;color:var(--muted);margin:0 auto;max-width:650px}
+  .about{border-top:1px solid var(--line);text-align:center}
+  .about-statement{max-width:920px;margin:0 auto;font-size:clamp(25px,3.5vw,42px);line-height:1.2;letter-spacing:-.055em;font-weight:560}
+  .about-statement span{color:#aaa19e}
+  .split-panel{margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px;box-shadow:var(--shadow);text-align:left}
+  .intelligence-card{padding:25px;border-radius:17px;background:#faf8f7}
+  .intelligence-card.ai{background:#f3edef}
+  .icon-box{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--burgundy);font-size:18px;margin-bottom:22px}
+  .intelligence-card h3{font-size:20px;letter-spacing:-.04em;margin:0 0 10px}
+  .intelligence-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+  .pill-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .pill{border:1px solid #e5ddda;border-radius:999px;padding:7px 10px;font-size:10px;color:#625956;background:rgba(255,255,255,.7)}
+  .platform{background:#211d1d;color:#fff;border-radius:30px;padding:75px 54px;margin:0 auto;width:min(1260px,calc(100% - 32px))}
+  .platform .section-head{margin-bottom:40px}
+  .platform .kicker{color:#d6aab5}
+  .platform .section-copy{color:#c1b8b5}
+  .platform h2{color:#fff}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .feature{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:17px;padding:23px;min-height:190px;transition:background .2s,transform .2s}
+  .feature:hover{background:rgba(255,255,255,.085);transform:translateY(-3px)}
+  .feature-number{font-size:10px;color:#d7a7b4;letter-spacing:.1em}
+  .feature h3{font-size:18px;margin:28px 0 9px;letter-spacing:-.035em}
+  .feature p{font-size:12px;line-height:1.7;color:#c0b7b4;margin:0}
+  .cycle{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:42px}
+  .step{border-top:2px solid var(--burgundy);padding:17px 13px 0}
+  .step b{display:block;font-size:13px;margin-bottom:9px}
+  .step p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+  .integrations{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .integration-list{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .integration{border:1px solid var(--line);border-radius:999px;padding:11px 16px;background:#fff;font-size:12px;color:#514947}
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+  .faq-intro h2{font-size:42px}
+  .faq-intro p{font-size:14px;line-height:1.75;color:var(--muted)}
+  .faq-list{display:grid;gap:10px}
+  details{border:1px solid var(--line);background:#fff;border-radius:13px;padding:17px 19px}
+  summary{cursor:pointer;list-style:none;font-size:13px;font-weight:650;display:flex;justify-content:space-between;gap:15px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:18px;color:var(--burgundy);font-weight:400}
+  details[open] summary:after{content:"−"}
+  details p{font-size:12px;line-height:1.75;color:var(--muted);margin:13px 0 0;max-width:560px}
+  .cta{padding:0 0 82px}
+  .cta-card{border:1px solid var(--line);border-radius:23px;background:#fff;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:var(--shadow)}
+  .cta-card h2{font-size:34px;margin:10px 0}
+  .cta-card p{color:var(--muted);font-size:13px;line-height:1.65;margin:0;max-width:560px}
+  .footer{background:#211d1d;color:#fff;padding:72px 0 0;position:relative;overflow:hidden}
+  .footer:before{content:"";position:absolute;top:-170px;left:50%;transform:translateX(-50%);width:720px;height:380px;background:radial-gradient(ellipse,rgba(91,35,51,.48),transparent 70%);pointer-events:none}
+  .footer-top{position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.13);gap:30px}
+  .footer-top h2{font-size:clamp(34px,5vw,60px);max-width:640px;margin:12px 0 0;color:#fff}
+  .footer-columns{position:relative;display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:28px;padding:45px 0 48px;align-items:start}
+  .footer-brand p{font-size:12px;color:#bdb3b0;line-height:1.7;max-width:210px}
+  .footer-col h4{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#d4a8b3;margin:0 0 17px}
+  .footer-col a{display:block;font-size:12px;color:#c9c1be;margin:0 0 12px;transition:color .2s,transform .2s}
+  .footer-col a:hover{color:#fff;transform:translateX(3px)}
+  .footer-news{position:relative;background:linear-gradient(110deg,#5b2333,#3c222a);border:1px solid rgba(255,255,255,.13);border-radius:17px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .footer-news h3{font-size:19px;margin:0 0 7px;letter-spacing:-.03em}
+  .footer-news p{font-size:11px;color:#e0cfd3;margin:0}
+  .subscribe{display:flex;gap:7px;min-width:min(380px,48%)}
+  .subscribe input{min-width:0;flex:1;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:9px;padding:12px;color:#fff;outline:none;font-size:12px}
+  .subscribe input::placeholder{color:#e0cfd3}
+  .subscribe button{border:0;border-radius:9px;background:#fff;color:var(--burgundy);padding:0 15px;font-size:11px;font-weight:700;cursor:pointer}
+  .waterfall{position:relative;margin-top:58px;min-height:clamp(250px,31vw,430px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);isolation:isolate}
+  .waterfall-label{position:absolute;top:25px;left:0;z-index:2;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#a99d9a}
+  .waterfall svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+  .waterfall .stream{fill:none;stroke:rgba(215,167,180,.28);stroke-width:1;stroke-dasharray:5 12;animation:waterfallFlow 8s linear infinite}
+  .waterfall .stream:nth-child(2n){stroke:rgba(242,67,51,.23);animation-duration:11s;animation-direction:reverse}
+  .waterfall .stream:nth-child(3n){stroke:rgba(255,255,255,.13);animation-duration:14s}
+  .waterfall-word{position:relative;z-index:1;width:100%;margin:0;text-align:center;font-size:clamp(100px,25.2vw,360px);line-height:.68;letter-spacing:-.105em;font-weight:760;color:#f7f4f3;white-space:nowrap;transform:translateX(-.035em);padding:0 0 .12em;user-select:none}
+  .waterfall-word span{background:linear-gradient(180deg,#fff 0%,#e8dfe0 54%,#8e6973 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .waterfall-glow{position:absolute;bottom:-22%;left:50%;transform:translateX(-50%);width:70%;height:45%;background:radial-gradient(ellipse,rgba(91,35,51,.5),transparent 70%);z-index:-1;pointer-events:none}
+  @keyframes waterfallFlow{to{stroke-dashoffset:-180}}
+  .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding:22px 0 24px;border-top:1px solid rgba(255,255,255,.13);color:#a89e9b;font-size:10px}
+  .footer-legal{display:flex;gap:18px}
+  @media(max-width:800px){
+    .nav{display:none}.shell{width:min(100% - 34px,680px)}
+    .hero{padding-top:56px} .hero-art{height:250px;margin-top:30px}
+    .logo-row{grid-template-columns:repeat(3,1fr);row-gap:20px}
+    section{padding:65px 0}
+    .platform{padding:58px 22px;width:calc(100% - 18px)}
+    .feature-grid{grid-template-columns:1fr 1fr}
+    .cycle{grid-template-columns:1fr 1fr}
+    .faq-grid{grid-template-columns:1fr;gap:25px}
+    .footer-columns{grid-template-columns:repeat(2,1fr)}
+    .footer-brand{grid-column:1/-1}
+    .footer-news{align-items:flex-start;flex-direction:column}
+    .subscribe{width:100%;min-width:0}
+  }
+  @media(max-width:520px){
+    .header-actions .login{display:none}
+    .hero{padding-top:44px}
+    h1{font-size:43px}
+    .hero-copy{font-size:14px}
+    .hero-actions{flex-direction:column;align-items:stretch;max-width:240px;margin:23px auto 0}
+    .hero-art{height:190px;margin-top:23px}
+    .trust{padding:32px 0 45px}
+    .logo-row{grid-template-columns:repeat(2,1fr)}
+    .split-panel{grid-template-columns:1fr;padding:14px;gap:12px}
+    .intelligence-card{padding:20px}
+    .feature-grid{grid-template-columns:1fr}
+    .cycle{grid-template-columns:1fr}
+    .step{padding:12px 0 0}
+    .cta-card{padding:27px;align-items:flex-start;flex-direction:column}
+    .cta-card h2{font-size:29px}
+    .footer{padding-top:55px}
+    .footer-top{align-items:flex-start;flex-direction:column}
+    .waterfall{margin-top:42px;min-height:220px}
+    .waterfall-word{font-size:25vw}
+    .footer-columns{gap:26px 18px}
+    .footer-news{padding:20px}
+    .subscribe{flex-direction:column}
+    .subscribe button{padding:12px}
+    .footer-bottom{flex-direction:column}
+    .footer-legal{flex-wrap:wrap}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="shell site-header">
+  <a class="brand" href="#" aria-label="NOVO home"><span class="brand-mark">N</span>NOVO</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#platform">Platform</a><a href="#how">How it works</a><a href="#developers">Developers</a><a href="#company">Company</a>
+  </nav>
+  <div class="header-actions"><a class="login" href="#login">Sign in</a><a class="btn btn-primary" href="#start">Get started</a></div>
+</header>
+
+<main>
+  <section class="hero shell">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> Human intelligence × Artificial intelligence</span>
+    <h1>The future of business is <span class="accent">human intelligence,</span> amplified by AI.</h1>
+    <p class="hero-copy">Bring human expertise and artificial intelligence together to understand your business, make better decisions and turn intelligence into meaningful action.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#platform">Explore NOVO <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#how">Discover how it works</a></div>
+    <div class="hero-art" aria-label="Human and robotic hands reaching toward one another">
+      <img src="data:image/webp;base64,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">
+    </div>
+    <p class="hero-caption">Human judgment and machine capability, working together.</p>
+  </section>
+
+  <section class="trust shell" aria-label="Ecosystem">
+    <p class="trust-label">Built to connect the tools your business already uses</p>
+    <div class="logo-row">
+      <div class="logo-word"><i class="logo-symbol"></i> Google</div>
+      <div class="logo-word">Microsoft</div>
+      <div class="logo-word">HubSpot</div>
+      <div class="logo-word">Amplitude</div>
+      <div class="logo-word">PostHog</div>
+    </div>
+  </section>
+
+  <section class="about shell" id="company">
+    <div class="section-head"><span class="kicker">A different way to work</span></div>
+    <p class="about-statement">Businesses don't need more disconnected tools. They need a better way to connect <span>what they know, what they decide and what they do.</span></p>
+    <div class="split-panel">
+      <article class="intelligence-card">
+        <div class="icon-box">◎</div><h3>Human Intelligence</h3>
+        <p>Experience, judgment, creativity and context. The ability to understand complexity, set direction and take responsibility for consequential decisions.</p>
+        <div class="pill-list"><span class="pill">Experience</span><span class="pill">Judgment</span><span class="pill">Strategy</span><span class="pill">Accountability</span></div>
+      </article>
+      <article class="intelligence-card ai">
+        <div class="icon-box">✳</div><h3>Artificial Intelligence</h3>
+        <p>Analysis, research, pattern recognition and automation. The ability to process information, coordinate work and scale business capabilities.</p>
+        <div class="pill-list"><span class="pill">Analysis</span><span class="pill">Research</span><span class="pill">Automation</span><span class="pill">Execution</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="platform" id="platform">
+    <div class="section-head"><span class="kicker">One connected ecosystem</span><h2>Everything your business needs to move forward.</h2><p class="section-copy">A unified operating system connecting organizational knowledge, business intelligence, AI capabilities and governed execution.</p></div>
+    <div class="feature-grid">
+      <article class="feature"><span class="feature-number">01 / KNOWLEDGE</span><h3>Company Brain</h3><p>Shared organizational knowledge, strategy, policies and institutional memory.</p></article>
+      <article class="feature"><span class="feature-number">02 / WORKSPACES</span><h3>Workspace Intelligence</h3><p>Specialized context, knowledge and operating environments for every team.</p></article>
+      <article class="feature"><span class="feature-number">03 / AI WORKFORCE</span><h3>Intelligent Agents</h3><p>Agents that research, analyse, monitor and execute authorized work.</p></article>
+      <article class="feature"><span class="feature-number">04 / CONNECTIVITY</span><h3>MCP & Integrations</h3><p>Connect business applications, AI models, data sources and external tools.</p></article>
+      <article class="feature"><span class="feature-number">05 / GOVERNANCE</span><h3>Decision & Governance</h3><p>Human approvals, policies, permissions and accountability at every step.</p></article>
+      <article class="feature"><span class="feature-number">06 / FINANCIAL</span><h3>Financial Intelligence</h3><p>Understand usage, allocate shared budgets and govern consumption.</p></article>
+    </div>
+  </section>
+
+  <section class="shell" id="how">
+    <div class="section-head"><span class="kicker">The intelligence-to-action cycle</span><h2>Insight is only the beginning.</h2><p class="section-copy">NOVO connects the full journey from understanding what is happening to learning from what happens next.</p></div>
+    <div class="cycle">
+      <article class="step"><b>01 — Observe</b><p>Bring together signals from your business, customers, teams and applications.</p></article>
+      <article class="step"><b>02 — Understand</b><p>Connect information, investigate patterns and uncover opportunities.</p></article>
+      <article class="step"><b>03 — Decide</b><p>Evaluate options and trade-offs with human judgment and AI-supported insight.</p></article>
+      <article class="step"><b>04 — Execute</b><p>Coordinate people, agents, workflows and connected applications.</p></article>
+      <article class="step"><b>05 — Learn</b><p>Measure outcomes and improve future decisions with organizational learning.</p></article>
+    </div>
+  </section>
+
+  <section class="integrations" id="developers">
+    <div class="shell">
+      <div class="section-head"><span class="kicker">Open by foundation. Connected by design.</span><h2>Your business ecosystem, working together.</h2><p class="section-copy">Connect the systems your teams already rely on, and extend NOVO through MCP, APIs and developer-built integrations.</p></div>
+      <div class="integration-list">
+        <span class="integration">Google Workspace</span><span class="integration">Microsoft</span><span class="integration">HubSpot</span><span class="integration">CleverTap</span><span class="integration">Amplitude</span><span class="integration">PostHog</span><span class="integration">Asana</span><span class="integration">Canva</span><span class="integration">Webflow</span><span class="integration">MCP ecosystem</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell">
+    <div class="faq-grid">
+      <div class="faq-intro"><span class="kicker">Questions, answered</span><h2>Clarity before you begin.</h2><p>Learn how NOVO brings human intelligence, AI capabilities and business systems together.</p><a class="btn btn-primary" href="#start">Talk to us ↗</a></div>
+      <div class="faq-list">
+        <details open><summary>What is NOVO?</summary><p>NOVO is being designed as a business decision and execution platform that connects company knowledge, people, AI agents and business applications.</p></details>
+        <details><summary>Does NOVO replace our existing tools?</summary><p>No. The goal is to connect and coordinate the systems your business already uses, while providing a shared intelligence and execution layer.</p></details>
+        <details><summary>Can we use our own AI providers?</summary><p>The proposed architecture supports bring-your-own-key connections alongside a managed AI consumption option.</p></details>
+        <details><summary>How does human oversight work?</summary><p>Organizations define permissions, approval requirements and execution boundaries for users, agents and workflows.</p></details>
+        <details><summary>Will NOVO support developers and MCP?</summary><p>MCP support, developer interfaces and an extensible integration foundation are core architectural goals.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell cta" id="start">
+    <div class="cta-card">
+      <div><span class="kicker">The next era of business is connected</span><h2>Think together. Move forward.</h2><p>Connect human judgment, artificial intelligence, business knowledge and coordinated execution in one operating system.</p></div>
+      <a class="btn btn-primary" href="mailto:hello@novo.example">Explore NOVO ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div><span class="kicker">Human intelligence × Artificial intelligence</span><h2>Make intelligence move business forward.</h2></div>
+      <a class="btn btn-secondary" href="#start">Get started ↗</a>
+    </div>
+    <div class="footer-columns">
+      <div class="footer-brand"><a class="brand" href="#" style="color:#fff"><span class="brand-mark" style="border-color:#d7a7b4;color:#fff">N</span>NOVO</a><p>One connected operating system for business knowledge, decisions and intelligent execution.</p></div>
+      <div class="footer-col"><h4>Platform</h4><a href="#platform">Overview</a><a href="#platform">Company Brain</a><a href="#platform">AI Workforce</a><a href="#platform">Decision System</a><a href="#platform">Financial Intelligence</a></div>
+      <div class="footer-col"><h4>Solutions</h4><a href="#platform">Business leaders</a><a href="#platform">Marketing</a><a href="#platform">Sales</a><a href="#platform">Operations</a><a href="#platform">Research</a></div>
+      <div class="footer-col"><h4>Developers</h4><a href="#developers">Documentation</a><a href="#developers">API reference</a><a href="#developers">MCP infrastructure</a><a href="#developers">SDKs</a><a href="#developers">Community</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#company">About NOVO</a><a href="#company">Our philosophy</a><a href="#company">Security</a><a href="#company">Contact</a><a href="#company">Careers</a></div>
+    </div>
+    <div class="footer-news">
+      <div><h3>Stay connected.</h3><p>Product updates, developer releases and ideas for better business.</p></div>
+      <form class="subscribe" onsubmit="event.preventDefault(); alert('Subscription form is a visual placeholder. Connect your email service before launch.');"><input type="email" placeholder="Your work email" aria-label="Your work email" required><button type="submit">Subscribe ↗</button></form>
+    </div>
+    <div class="waterfall" aria-label="NOVO brand signature">
+      <span class="waterfall-label">One connected intelligence</span>
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+        <path class="stream" d="M55 0 C55 130 145 175 145 330"/><path class="stream" d="M130 0 C130 110 210 180 210 330"/>
+        <path class="stream" d="M220 0 C220 130 285 190 285 330"/><path class="stream" d="M315 0 C315 115 365 180 365 330"/>
+        <path class="stream" d="M410 0 C410 130 450 190 450 330"/><path class="stream" d="M505 0 C505 120 520 190 520 330"/>
+        <path class="stream" d="M600 0 C600 125 600 190 600 330"/><path class="stream" d="M695 0 C695 120 680 190 680 330"/>
+        <path class="stream" d="M790 0 C790 130 750 190 750 330"/><path class="stream" d="M885 0 C885 115 835 180 835 330"/>
+        <path class="stream" d="M980 0 C980 130 915 190 915 330"/><path class="stream" d="M1070 0 C1070 110 990 180 990 330"/>
+        <path class="stream" d="M1145 0 C1145 130 1055 175 1055 330"/>
+      </svg>
+      <div class="waterfall-glow"></div>
+      <div class="waterfall-word"><span>NOVO</span></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NOVO. Brand and product concept.</span><div class="footer-legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#security">Security</a></div></div>
+  </div>
+</footer>
+</body>
+</html>

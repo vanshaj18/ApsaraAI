@@ -2,7 +2,7 @@
 
 **Product:** Aika  
 **Scope:** Marketing website and the application UI that will replace it  
-**Status:** Design standard. The current frontend does not follow this document yet.  
+**Status:** Design standard. The marketing frontend follows this document. `Pricing` and `Services` are restyled but not routed. The unused `liquid-metal-button` component still uses its own colours and is not imported.  
 **Audience:** Design and frontend engineering
 
 This document is the single source for structure, colour, type, and component rules. New screens follow it. Existing screens are brought into line when they are touched.
@@ -110,27 +110,29 @@ A component does not define its own colour, font, or type size. It uses a token 
 
 ```css
 :root {
-  --brand-primary: #5B2333;
-  --brand-background: #F7F4F3;
-  --brand-neutral: #564D4A;
-  --brand-accent: #F24333;
+  --brand-primary: #12EAEA;
+  --brand-background: #F7FAFA;
+  --brand-neutral: #64777D;
+  --brand-accent: #12EAEA;
   --brand-danger: #BA1B1D;
+  --brand-dark: #102B35;
 
   --surface-white: #FFFFFF;
-  --text-primary: #292322;
-  --border-subtle: #E8E2DF;
+  --text-primary: #102B35;
+  --border-subtle: #D7E3E6;
 }
 ```
 
 | Token | Role |
 |---|---|
-| `--brand-primary` | Logo field, primary buttons, active navigation, links, key headings where emphasis is needed |
+| `--brand-primary` | Logo field, primary buttons, highlights, and accents on dark surfaces. Not used as text on a light background |
+| `--brand-dark` | Dark surfaces, and the label colour on primary buttons |
 | `--brand-background` | Page background for the website and the application |
 | `--brand-neutral` | Secondary text, labels, icons, input borders |
-| `--brand-accent` | Highlights, chart series, selected markers, attention states that are not errors |
+| `--brand-accent` | Same cyan as primary. Highlights, chart series, selected markers |
 | `--brand-danger` | Errors, destructive actions, failed sync, blocked workflow |
 | `--surface-white` | Cards, menus, inputs, table rows, modals |
-| `--text-primary` | Headings and body text |
+| `--text-primary` | Headings and body text. Same value as `--brand-dark` |
 | `--border-subtle` | Card edges, dividers, table rules. Not the only boundary of a form control |
 
 ### 4.2 Contrast
@@ -139,26 +141,25 @@ Ratios below are measured against the token values. WCAG AA requires 4.5:1 for n
 
 | Pair | Ratio | Use |
 |---|---|---|
-| Text primary on background | 14.13:1 | Body and headings |
-| Text primary on white | 15.47:1 | Cards and inputs |
-| Neutral on background | 7.51:1 | Secondary text |
-| Neutral on white | 8.22:1 | Labels, metadata |
-| Primary on background | 11.07:1 | Links and emphasis |
-| White on primary | 12.12:1 | Primary button label |
+| Text primary on background | 14.10:1 | Body and headings |
+| Text primary on white | 14.80:1 | Cards and inputs |
+| Neutral on background | 4.47:1 | Secondary text. Just under 4.5:1, so keep muted copy at 14px or larger where possible |
+| Neutral on white | 4.69:1 | Labels, metadata |
+| Primary on background | 1.43:1 | Fails as text. Use primary only as a fill, underline, or mark |
+| Dark on primary | 9.85:1 | Primary button label |
+| Primary on dark | 9.85:1 | Accents and labels on dark surfaces |
+| White on dark | 14.80:1 | Text on dark sections |
 | Danger on white | 6.44:1 | Error text |
 | White on danger | 6.44:1 | Destructive button label |
-| Accent on background | 3.41:1 | Large text and icons only. Not body text, not 14px labels |
-| White on accent | 3.73:1 | Fails AA for button labels. Do not place white 14px text on accent |
-| Text primary on accent | 4.14:1 | Fails AA for normal text |
-| Subtle border on white | 1.28:1 | Decorative divider only |
+| Subtle border on white | decorative | Card edges and dividers only |
 
 Rules that follow from the measurements:
 
-- Primary buttons are `--brand-primary` fill with white text.
+- Primary buttons are `--brand-primary` fill with `--brand-dark` text.
 - Destructive buttons are `--brand-danger` fill with white text.
-- Accent is never the fill of a button that contains a 14px label, and never the colour of body copy.
+- `--brand-primary` is never the colour of body copy, links, or 14px labels on a light background.
 - Form controls use a `--brand-neutral` border so the boundary meets 3:1. `--border-subtle` is for cards and dividers.
-- Focus ring is 2px `--brand-primary` with a 2px offset. On a primary button the ring is white inside the button edge, or the button uses an outline.
+- Focus ring is 2px `--brand-dark` with a 2px offset.
 
 ### 4.3 Derived roles
 
@@ -242,7 +243,7 @@ Rules:
 | Radius, card | 12px | Cards, menus, modals |
 | Radius, pill | 999px | Status chips only |
 | Border | 1px | |
-| Shadow | `0 8px 24px rgba(41, 35, 34, 0.06)` | Menus and modals only. Cards use a border, not a shadow |
+| Shadow | `0 8px 24px rgba(16, 43, 53, 0.08)` | Menus and modals only. Cards use a border, not a shadow |
 
 Breakpoints: 768px and 1120px. The marketing header collapses to a menu below 768px. The application sidebar becomes a drawer below 768px.
 
@@ -317,7 +318,7 @@ Copy is specific and short. Name the thing the user can do: connect an integrati
 3. Update `globals.css`: page background, text colour, heading weight 600, focus ring.
 4. Restyle shared classes in `components.css` (button, card, nav). Rename `aksha-*` classes.
 5. Update `Header`, footers, and landing sections to the type scale and palette.
-6. Set `theme-color` to `#5B2333` and the favicon to the Aika mark.
+6. Set `theme-color` to `#102B35` and the favicon to the Aika mark.
 7. Build the application shell with the same tokens when application routes are added.
 
 A screen is consistent when it uses only these tokens, only the type scale in §5.2, and the component rules in §7.

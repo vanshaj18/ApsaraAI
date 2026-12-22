@@ -46,11 +46,11 @@ const Services: React.FC = () => {
       <div className="container-max">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-display heading-display mb-4">
+          <h2 className="text-section text-section mb-4">
             Choose Your
             <span className="gradient-text block">Marketing Solution</span>
           </h2>
-          <p className="text-xl text-slate-400 max-w-3xl mx-auto">
+          <p className="text-body text-brand-neutral max-w-3xl mx-auto">
             Flexible plans designed to scale with your business. From startups to enterprise, 
             we have the perfect solution for your marketing needs.
           </p>
@@ -63,25 +63,25 @@ const Services: React.FC = () => {
               key={index}
               whileHover={{ scale: 1.02, y: -5 }}
               whileTap={{ scale: 0.98 }}
-              className={`relative card ${service.popular ? 'ring-2 ring-violet-500/70 scale-105 border-violet-400/45' : ''} animate-fade-in-up`}
+              className={`relative card ${service.popular ? 'ring-2 ring-brand-primary scale-105 border-line' : ''} animate-fade-in-up`}
               style={{animationDelay: `${index * 0.2}s`}}
             >
               {service.popular && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-violet-600 text-slate-100 px-4 py-1 rounded-full text-sm font-medium border border-violet-300/40">
+                  <span className="bg-brand-primary text-ink px-4 py-1 rounded-full text-sm font-medium border border-line">
                     Most Popular
                   </span>
                 </div>
               )}
 
               <div className="text-center mb-6">
-                <h3 className="text-2xl font-bold text-slate-100 mb-2">
+                <h3 className="text-section font-semibold text-ink mb-2">
                   {service.title}
                 </h3>
-                <p className="text-slate-400 mb-4">
+                <p className="text-brand-neutral mb-4">
                   {service.description}
                 </p>
-                <div className="text-3xl font-bold gradient-text">
+                <div className="text-3xl font-semibold gradient-text">
                   {service.price}
                 </div>
               </div>
@@ -89,10 +89,10 @@ const Services: React.FC = () => {
               <ul className="space-y-3 mb-8">
                 {service.features.map((feature, featureIndex) => (
                   <li key={featureIndex} className="flex items-center">
-                    <svg className="w-5 h-5 text-violet-400 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="w-5 h-5 text-ink mr-3" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span className="text-slate-300">{feature}</span>
+                    <span className="text-brand-neutral">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -105,11 +105,11 @@ const Services: React.FC = () => {
         </div>
 
         {/* Bottom Section */}
-        <motion.div whileHover={{ scale: 1.01, y: -5 }} className="text-center mt-16 p-8 aksha-glass-dark rounded-2xl">
-          <h3 className="text-2xl heading-display mb-4">
+        <motion.div whileHover={{ scale: 1.01, y: -5 }} className="text-center mt-16 p-8 card rounded-2xl">
+          <h3 className="text-section text-section mb-4">
             Need a Custom Solution?
           </h3>
-          <p className="text-slate-400 mb-6">
+          <p className="text-brand-neutral mb-6">
             Our enterprise team can create a tailored marketing solution that fits your unique business requirements.
           </p>
           <button className="btn-secondary">

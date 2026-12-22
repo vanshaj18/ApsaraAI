@@ -1,97 +1,216 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import {
+  ArrowRight,
+  BookOpen,
+  Bot,
+  Building2,
+  ChevronDown,
+  ChevronRight,
+  Compass,
+  Layers,
+  Lightbulb,
+  Megaphone,
+  Plug,
+  Radar,
+  TrendingUp,
+  Users,
+  Workflow,
+  BarChart3,
+  Cable,
+} from 'lucide-react';
+import { groupIsActive, navGroups, type NavGroup, type NavItem } from '../data/navigation';
+
+const icons: Record<NavItem['icon'], React.ReactNode> = {
+  core: <Layers size={16} aria-hidden="true" />,
+  connect: <Cable size={16} aria-hidden="true" />,
+  intelligence: <Compass size={16} aria-hidden="true" />,
+  orchestration: <Workflow size={16} aria-hidden="true" />,
+  marketing: <Megaphone size={16} aria-hidden="true" />,
+  gtm: <TrendingUp size={16} aria-hidden="true" />,
+  customer: <Users size={16} aria-hidden="true" />,
+  agents: <Bot size={16} aria-hidden="true" />,
+  market: <Radar size={16} aria-hidden="true" />,
+  business: <BarChart3 size={16} aria-hidden="true" />,
+  growing: <Building2 size={16} aria-hidden="true" />,
+  'marketing-team': <Megaphone size={16} aria-hidden="true" />,
+  revenue: <TrendingUp size={16} aria-hidden="true" />,
+  'ai-company': <Bot size={16} aria-hidden="true" />,
+  documentation: <BookOpen size={16} aria-hidden="true" />,
+  integrations: <Plug size={16} aria-hidden="true" />,
+  insights: <Lightbulb size={16} aria-hidden="true" />,
+  about: <Building2 size={16} aria-hidden="true" />,
+};
+
+const NavMenu: React.FC<{
+  group: NavGroup;
+  onNavigate?: () => void;
+  mega?: boolean;
+}> = ({ group, onNavigate, mega = false }) => (
+  <div className={mega ? 'nav-mega-panel' : 'nav-menu'}>
+    <div
+      className={mega ? `nav-mega-grid ${group.items.length > 4 ? 'nav-mega-grid-3' : 'nav-mega-grid-2'}` : 'nav-menu-list'}
+      aria-label={group.label}
+    >
+      {group.items.map((item) => (
+        <Link key={item.to} to={item.to} onClick={onNavigate}>
+          {mega && <span className="nav-mega-icon">{icons[item.icon]}</span>}
+          <span>
+            <strong>
+              {item.label}
+              {mega && <ChevronRight size={14} aria-hidden="true" />}
+            </strong>
+            {item.description && <small>{item.description}</small>}
+          </span>
+        </Link>
+      ))}
+    </div>
+  </div>
+);
 
 const Header: React.FC = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [scrolled, setScrolled] = useState(false);
-  const navItems = [
-    { href: '/', label: 'Home' },
-    { href: '/architecture', label: 'Architecture' },
-    { href: '/architecture#products', label: 'Products' },
-  ];
+  const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<NavGroup['id'] | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<NavGroup['id'] | null>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const openMenu = navGroups.find((group) => group.id === openGroup);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    setOpenGroup(null);
+    setIsMenuOpen(false);
+    setMobileGroup(null);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!openGroup) return;
+    const onPointer = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) setOpenGroup(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenGroup(null);
+    };
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [openGroup]);
 
   return (
-    <motion.header
-      className="fixed top-0 z-50 w-full pt-4"
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-    >
-      <nav
-        className={`mx-auto px-6 border transition-[max-width,background-color,backdrop-filter,border-color,border-radius,box-shadow] duration-700 ease-out ${
-          scrolled
-            ? "w-[calc(100%-2rem)] max-w-7xl rounded-2xl bg-white/70 border-white/50 backdrop-blur-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)]"
-            : "w-[calc(100%-2rem)] max-w-xl rounded-full bg-white/60 border-white/40 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
-        }`}
-      >
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <div className="flex-shrink-0">
-              <Link
-                to="/"
-                aria-label="Aika Home"
-                className="w-9 h-9 rounded-full bg-gradient-to-br from-orange-400/90 via-rose-400/80 to-violet-500/80 shadow-[0_10px_30px_rgba(0,0,0,0.08)] ring-1 ring-white/60"
-              />
-            </div>
+    <header className="sticky top-0 z-50 border-b border-line bg-surface">
+      <div ref={navRef} className="relative" onMouseLeave={() => setOpenGroup(null)}>
+        <nav className="lp-shell relative flex h-[72px] items-center justify-between">
+          <Link to="/" aria-label="Aika Home" className="flex items-center gap-2 text-ink no-underline">
+            <span className="flex h-8 w-8 items-center justify-center rounded-control bg-brand-primary text-nav text-ink">
+              A
+            </span>
+            <span className="text-card-title">Aika</span>
+          </Link>
+
+          <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 min-[1100px]:flex">
+            {navGroups.map((group) => {
+              const open = openGroup === group.id;
+              const active = open || groupIsActive(group, location.pathname);
+              return (
+                <div key={group.id} className="nav-dropdown" onMouseEnter={() => setOpenGroup(group.id)}>
+                  <button
+                    type="button"
+                    className={`nav-dropdown-trigger text-nav ${active ? 'text-ink underline decoration-brand-primary decoration-2 underline-offset-4' : 'text-ink'}`}
+                    aria-expanded={open}
+                    aria-haspopup="true"
+                    onClick={() => setOpenGroup(group.id)}
+                  >
+                    {group.label}
+                    <ChevronDown size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-7">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
+          <div className="hidden items-center gap-3 min-[1100px]:flex">
+            <Link to="/login" className="btn-secondary no-underline">
+              Login
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link to="/get-started" className="btn-primary no-underline">
+              Get started
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:text-blue-600 hover:bg-white/60 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-400"
-              aria-expanded="false"
-            >
-              <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                {isMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
-        </div>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-control text-ink min-[1100px]:hidden"
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              {isMenuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </nav>
 
-        {isMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-white/30">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="block px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-600"
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                  }}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
+        {openMenu && (
+          <div className="nav-mega">
+            <NavMenu
+              group={openMenu}
+              mega
+              onNavigate={() => setOpenGroup(null)}
+            />
           </div>
         )}
-      </nav>
-    </motion.header>
+      </div>
+
+      {isMenuOpen && (
+        <div className="border-t border-line bg-surface py-4 min-[1100px]:hidden">
+          <div className="lp-shell">
+            {navGroups.map((group) => {
+              const open = mobileGroup === group.id;
+              return (
+                <div key={group.id}>
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between py-3 text-nav text-ink"
+                    aria-expanded={open}
+                    onClick={() => setMobileGroup(open ? null : group.id)}
+                  >
+                    {group.label}
+                    {open ? <span>Close</span> : <ChevronDown size={14} aria-hidden="true" />}
+                  </button>
+                  {open && (
+                    <NavMenu
+                      group={group}
+                      onNavigate={() => {
+                        setMobileGroup(null);
+                        setIsMenuOpen(false);
+                      }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+            <div className="mt-4 flex gap-3">
+              <Link to="/login" className="btn-secondary no-underline" onClick={() => setIsMenuOpen(false)}>
+                Login
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link to="/get-started" className="btn-primary no-underline" onClick={() => setIsMenuOpen(false)}>
+                Get started
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

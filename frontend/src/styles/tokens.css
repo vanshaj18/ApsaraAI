@@ -1,21 +1,29 @@
 :root {
-  --color-bg-main: #04050a;
-  --color-bg-nav: rgba(9, 11, 20, 0.72);
-  --color-text-heading: #f3f4f6;
-  --color-text-body: #d1d5db;
-  --color-text-muted: #94a3b8;
-  --color-brand: #8b5cf6;
-  --color-brand-hover: #7c3aed;
-  --color-brand-soft: rgba(139, 92, 246, 0.2);
-  --color-grid: rgba(134, 239, 172, 0.2);
-  --color-accent-green: #86efac;
-  --glass-surface: rgba(17, 24, 39, 0.55);
-  --glass-surface-strong: rgba(15, 23, 42, 0.72);
-  --glass-border: rgba(148, 163, 184, 0.28);
-  --glass-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --brand-primary: #12EAEA;
+  --brand-background: #F7FAFA;
+  --brand-neutral: #64777D;
+  --brand-accent: #12EAEA;
+  --brand-danger: #BA1B1D;
+  --brand-dark: #102B35;
 
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-heading: "Inter", system-ui, sans-serif;
-  --font-serif: "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --surface-white: #FFFFFF;
+  --text-primary: #102B35;
+  --border-subtle: #D7E3E6;
+
+  --font-sans: "Geist Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-hero: 56px;
+  --text-page: 30px;
+  --text-section: 20px;
+  --text-card: 16px;
+  --text-body: 14px;
+  --text-meta: 12px;
+  --text-data: 28px;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --control-height: 40px;
+  --content-max: 1120px;
+  --shadow-menu: 0 8px 24px rgba(16, 43, 53, 0.08);
 }
