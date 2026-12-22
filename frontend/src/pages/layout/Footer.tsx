@@ -22,7 +22,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Aika Marketing", to: "/products/marketing" },
       { label: "Aika GTM", to: "/products/gtm" },
-      { label: "Aika Customer", to: "/products/customer" },
+      { label: "Aika Customer Success", to: "/products/customer" },
       { label: "Aika Market", to: "/products/market" },
       { label: "Aika AI", to: "/products/ai" },
       { label: "Aika Business", to: "/products/business" },

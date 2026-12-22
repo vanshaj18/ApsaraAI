@@ -4,6 +4,24 @@
   margin-right: auto;
 }
 
+.site-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 4px 16px;
+  background: var(--brand-dark);
+  color: #fff;
+  text-align: center;
+}
+.site-banner p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
 .nav-dropdown { position: relative; }
 .nav-dropdown-trigger {
   display: inline-flex;

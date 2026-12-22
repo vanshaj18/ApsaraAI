@@ -22,6 +22,9 @@
 /* Hero */
 .lp-hero{position:relative;text-align:center;padding:104px 0 80px;overflow:hidden}
 .lp-hero h1{max-width:900px;margin:28px auto 22px;font-size:clamp(40px,6vw,64px);line-height:1.08;letter-spacing:-.06em;font-weight:600}
+.lp-type-line{display:block;min-height:1.08em}
+.lp-caret{display:inline-block;width:3px;height:.82em;margin-left:6px;background:var(--brand-dark);vertical-align:-.04em;animation:lp-caret 1s steps(1) infinite}
+@keyframes lp-caret{50%{opacity:0}}
 .lp-accent{color:var(--brand-dark);background:linear-gradient(transparent 62%,rgba(18,234,234,.55) 62%)}
 .lp-hero-copy{max-width:640px;margin:0 auto;color:var(--brand-neutral);font-size:17px;line-height:1.8}
 .lp-hero-actions{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}

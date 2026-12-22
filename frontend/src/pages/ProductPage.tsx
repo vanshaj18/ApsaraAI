@@ -2,14 +2,14 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { productPath, products } from "../data/products";
-import ContentPage from "./ContentPage";
+import NotFoundPage from "./NotFoundPage";
 
 const ProductPage: React.FC = () => {
   const { slug = "" } = useParams();
   const product = products.find((item) => item.slug === slug);
 
   if (!product) {
-    return <ContentPage eyebrow="Products" title="Product not found" description="That product is not part of the Aika suite." />;
+    return <NotFoundPage />;
   }
 
   const others = products.filter((item) => item.slug !== product.slug);

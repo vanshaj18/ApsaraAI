@@ -3,50 +3,65 @@ export type Product = {
   name: string;
   purpose: string;
   summary: string;
+  explore: string;
 };
 
 export const products: Product[] = [
   {
     slug: "marketing",
     name: "Aika Marketing",
-    purpose: "Marketing intelligence",
-    summary: "Connect brand, campaign, and channel signals so marketing decisions start from shared context.",
+    purpose: "Marketing Intelligence",
+    summary:
+      "Unify marketing data across channels, campaigns and customer touchpoints. Analyse performance, measure campaign effectiveness and identify opportunities to optimise marketing investment.",
+    explore: "Explore Marketing",
   },
   {
     slug: "gtm",
     name: "Aika GTM",
-    purpose: "Sales and revenue intelligence",
-    summary: "Bring pipeline, revenue, and go-to-market activity into one view for sales teams.",
+    purpose: "Sales & Revenue Intelligence",
+    summary:
+      "Connect pipeline, sales activity and revenue data to gain a comprehensive view of go-to-market performance. Improve pipeline visibility, evaluate sales effectiveness and identify revenue opportunities.",
+    explore: "Explore GTM",
   },
   {
     slug: "customer",
-    name: "Aika Customer",
-    purpose: "Customer intelligence",
-    summary: "See customer conversations, engagement, and account context in one place.",
+    name: "Aika Customer Success",
+    purpose: "Customer Intelligence",
+    summary:
+      "Consolidate customer interactions, engagement data and account information to develop a comprehensive view of the customer lifecycle. Identify customer needs, monitor account health and improve retention and engagement.",
+    explore: "Explore Customer",
   },
   {
     slug: "market",
     name: "Aika Market",
-    purpose: "Market and competitive intelligence",
-    summary: "Track market movement and competitive signals alongside your own business context.",
+    purpose: "Market & Competitive Intelligence",
+    summary:
+      "Monitor market developments, industry trends and competitive activity alongside internal business data. Identify emerging opportunities, assess competitive positioning and support strategic decision-making.",
+    explore: "Explore Market",
   },
   {
     slug: "ai",
     name: "Aika AI",
-    purpose: "AI, voice and agent intelligence",
-    summary: "Coordinate AI, voice, and agents with the permissions and review your teams set.",
+    purpose: "AI & Agent Intelligence",
+    summary:
+      "Connect AI applications, voice systems and autonomous agents across business workflows. Monitor performance, analyse interactions and manage agent activity through centralised permissions and oversight.",
+    explore: "Explore AI",
   },
   {
     slug: "business",
     name: "Aika Business",
-    purpose: "Company-wide intelligence",
-    summary: "Give leaders one company view across knowledge, decisions, and execution.",
+    purpose: "Business Intelligence",
+    summary:
+      "Consolidate operational, financial and organisational data into a unified view of business performance. Enable cross-functional analysis, executive reporting and informed decision-making.",
+    explore: "Explore Business",
   },
   {
     slug: "connect",
     name: "Aika Connect",
-    purpose: "Integrations, data orchestration and agent connectivity",
-    summary: "Connect applications, orchestrate data, and let agents work through approved integrations.",
+    purpose: "Data Integration & Orchestration",
+    summary:
+      "Integrate applications, data sources and business systems through a unified connectivity layer. Manage data flows, synchronise information and enable controlled interaction across connected platforms and agents.",
+    explore: "Explore Connect",
   },
 ];
 

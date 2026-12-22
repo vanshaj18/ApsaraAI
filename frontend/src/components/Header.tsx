@@ -100,6 +100,9 @@ const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-surface">
+      <div className="site-banner">
+        <p>One connected intelligence layer for your business.</p>
+      </div>
       <div ref={navRef} className="relative" onMouseLeave={() => setOpenGroup(null)}>
         <nav className="lp-shell relative flex h-[72px] items-center justify-between">
           <Link to="/" aria-label="Aika Home" className="flex items-center gap-2 text-ink no-underline">

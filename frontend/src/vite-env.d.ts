@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_LOGO_DEV_TOKEN?: string;
+  readonly VITE_API_BASE_URL?: string;
 }
 
 interface ImportMeta {
