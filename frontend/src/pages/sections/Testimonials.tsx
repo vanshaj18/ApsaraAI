@@ -12,7 +12,7 @@ const faqs = [
 
 // FAQ section (file name kept from the previous Testimonials section).
 const Testimonials: React.FC = () => (
-  <section className="lp-band lp-band-base">
+  <section className="lp-band lp-band-white">
   <div className="lp-section lp-shell lp-faq">
     <div className="lp-faq-intro">
       <span className="lp-kicker">Questions, answered</span>

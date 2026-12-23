@@ -18,8 +18,27 @@ import {
   Workflow,
   BarChart3,
   Cable,
+  Briefcase,
+  Code2,
+  Factory,
+  HeartPulse,
+  Landmark,
+  ListChecks,
+  Monitor,
+  ShoppingBag,
+  Wallet,
+  FileText,
+  Podcast,
+  Heart,
+  CircleHelp,
 } from 'lucide-react';
 import { groupIsActive, navGroups, type NavGroup, type NavItem } from '../data/navigation';
+import { integrations } from '../data/integrations';
+import BrandLogo from './BrandLogo';
+
+const featuredIntegrations = ["Google Workspace", "Microsoft 365", "Slack", "Notion", "OpenAI Agents", "Salesforce"]
+  .map((name) => integrations.find((item) => item.name === name))
+  .filter((item): item is (typeof integrations)[number] => Boolean(item));
 
 const icons: Record<NavItem['icon'], React.ReactNode> = {
   core: <Layers size={16} aria-hidden="true" />,
@@ -40,33 +59,143 @@ const icons: Record<NavItem['icon'], React.ReactNode> = {
   integrations: <Plug size={16} aria-hidden="true" />,
   insights: <Lightbulb size={16} aria-hidden="true" />,
   about: <Building2 size={16} aria-hidden="true" />,
+  founders: <Users size={18} aria-hidden="true" />,
+  operations: <ListChecks size={18} aria-hidden="true" />,
+  finance: <Wallet size={18} aria-hidden="true" />,
+  technology: <Code2 size={18} aria-hidden="true" />,
+  software: <Monitor size={18} aria-hidden="true" />,
+  services: <Briefcase size={18} aria-hidden="true" />,
+  'financial-services': <Landmark size={18} aria-hidden="true" />,
+  retail: <ShoppingBag size={18} aria-hidden="true" />,
+  healthcare: <HeartPulse size={18} aria-hidden="true" />,
+  manufacturing: <Factory size={18} aria-hidden="true" />,
+  blog: <FileText size={20} aria-hidden="true" />,
+  webinars: <Podcast size={20} aria-hidden="true" />,
+  stories: <Heart size={20} aria-hidden="true" />,
+  updates: <Megaphone size={20} aria-hidden="true" />,
+  developers: <Code2 size={20} aria-hidden="true" />,
+  help: <CircleHelp size={20} aria-hidden="true" />,
 };
+
+const ResourcesMenu: React.FC<{
+  group: NavGroup;
+  onNavigate?: () => void;
+  mega?: boolean;
+}> = ({ group, onNavigate, mega = false }) => (
+  <div className={mega ? 'nav-mega-panel nav-resources-menu' : 'nav-resources-menu nav-resources-mobile'}>
+    <div className="nav-resources-layout">
+      <div className="nav-resources-grid">
+        {group.items.map((item) => (
+          <Link key={item.to} to={item.to} className="nav-resources-item" onClick={onNavigate}>
+            <span className="nav-resources-icon">{icons[item.icon]}</span>
+            <span>
+              <strong>{item.label}</strong>
+              {item.description && <small>{item.description}</small>}
+            </span>
+          </Link>
+        ))}
+      </div>
+      <aside className="nav-resources-integrations" aria-label="Integrations">
+        <div className="nav-resources-int-head">
+          <strong>Integrations</strong>
+          <Link to="/integrations" className="nav-resources-int-link" onClick={onNavigate}>
+            Explore all
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+        <p className="nav-resources-int-copy">
+          Connect the applications, data sources and AI tools your business already uses.
+        </p>
+        <div className="nav-resources-logos">
+          {featuredIntegrations.map((item) => (
+            <Link
+              key={item.name}
+              to="/integrations"
+              className="nav-resources-logo"
+              aria-label={item.name === 'OpenAI Agents' ? 'OpenAI' : item.name}
+              title={item.name === 'OpenAI Agents' ? 'OpenAI' : item.name}
+              onClick={onNavigate}
+            >
+              <BrandLogo name={item.name} domain={item.domain} />
+            </Link>
+          ))}
+        </div>
+        <div className="nav-resources-int-bottom">
+          <span className="nav-resources-status" aria-hidden="true" />
+          Applications · APIs · AI · Custom tools
+        </div>
+      </aside>
+    </div>
+  </div>
+);
+
+const SolutionsMenu: React.FC<{
+  group: NavGroup;
+  onNavigate?: () => void;
+  mega?: boolean;
+}> = ({ group, onNavigate, mega = false }) => (
+  <div className={mega ? 'nav-mega-panel nav-solutions-menu' : 'nav-solutions-menu nav-solutions-mobile'}>
+    <div className="nav-solutions-inner">
+      {(group.sections ?? []).map((section) => (
+        <section key={section.label} className="nav-solutions-section" aria-label={section.label}>
+          <div className="nav-solutions-heading">{section.label}</div>
+          <div className="nav-solutions-grid">
+            {section.items.map((item) => (
+              <Link key={item.to} to={item.to} className="nav-solutions-item" onClick={onNavigate}>
+                <span className="nav-solutions-icon">{icons[item.icon]}</span>
+                <span className="nav-solutions-copy">
+                  <strong>{item.label}</strong>
+                  {item.description && <small>{item.description}</small>}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
+      <div className="nav-solutions-bottom">
+        <p>One connected platform. Adaptable across industries and teams.</p>
+        <Link to="/solutions" className="nav-solutions-cta" onClick={onNavigate}>
+          Explore all solutions
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
+  </div>
+);
 
 const NavMenu: React.FC<{
   group: NavGroup;
   onNavigate?: () => void;
   mega?: boolean;
-}> = ({ group, onNavigate, mega = false }) => (
-  <div className={mega ? 'nav-mega-panel' : 'nav-menu'}>
-    <div
-      className={mega ? `nav-mega-grid ${group.items.length > 4 ? 'nav-mega-grid-3' : 'nav-mega-grid-2'}` : 'nav-menu-list'}
-      aria-label={group.label}
-    >
-      {group.items.map((item) => (
-        <Link key={item.to} to={item.to} onClick={onNavigate}>
-          {mega && <span className="nav-mega-icon">{icons[item.icon]}</span>}
-          <span>
-            <strong>
-              {item.label}
-              {mega && <ChevronRight size={14} aria-hidden="true" />}
-            </strong>
-            {item.description && <small>{item.description}</small>}
-          </span>
-        </Link>
-      ))}
+}> = ({ group, onNavigate, mega = false }) => {
+  if (group.sections) {
+    return <SolutionsMenu group={group} onNavigate={onNavigate} mega={mega} />;
+  }
+  if (group.id === 'resources') {
+    return <ResourcesMenu group={group} onNavigate={onNavigate} mega={mega} />;
+  }
+  return (
+    <div className={mega ? 'nav-mega-panel' : 'nav-menu'}>
+      <div
+        className={mega ? `nav-mega-grid ${group.items.length > 4 ? 'nav-mega-grid-3' : 'nav-mega-grid-2'}` : 'nav-menu-list'}
+        aria-label={group.label}
+      >
+        {group.items.map((item) => (
+          <Link key={item.to} to={item.to} onClick={onNavigate}>
+            {mega && <span className="nav-mega-icon">{icons[item.icon]}</span>}
+            <span>
+              <strong>
+                {item.label}
+                {mega && <ChevronRight size={14} aria-hidden="true" />}
+              </strong>
+              {item.description && <small>{item.description}</small>}
+            </span>
+          </Link>
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -131,6 +260,15 @@ const Header: React.FC = () => {
                 </div>
               );
             })}
+            <Link
+              to="/pricing"
+              className={`nav-dropdown-trigger text-nav no-underline ${location.pathname === '/pricing' ? 'text-ink underline decoration-brand-primary decoration-2 underline-offset-4' : 'text-ink'}`}
+              aria-current={location.pathname === '/pricing' ? 'page' : undefined}
+              onMouseEnter={() => setOpenGroup(null)}
+              onClick={() => setOpenGroup(null)}
+            >
+              Pricing
+            </Link>
           </div>
 
           <div className="hidden items-center gap-3 min-[1100px]:flex">
@@ -200,6 +338,14 @@ const Header: React.FC = () => {
                 </div>
               );
             })}
+            <Link
+              to="/pricing"
+              className={`flex w-full items-center py-3 text-nav no-underline ${location.pathname === '/pricing' ? 'text-ink underline decoration-brand-primary decoration-2 underline-offset-4' : 'text-ink'}`}
+              aria-current={location.pathname === '/pricing' ? 'page' : undefined}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Pricing
+            </Link>
             <div className="mt-4 flex gap-3">
               <Link to="/login" className="btn-secondary no-underline" onClick={() => setIsMenuOpen(false)}>
                 Login
